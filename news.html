@@ -1,404 +1,329 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-69TBRJN82M"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-69TBRJN82M');
-    </script>
-    <meta charset="UTF-8">
-    <title>News | M. R. Hasan</title>
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
-    <style>
-        *, *:before, *:after { box-sizing: inherit; }
-        body { 
-            font-family: 'Arial', sans-serif; 
-            margin: 0; 
-            background-color: #FFFFFF; 
-            color: #333; 
-            line-height: 1.6; 
-            box-sizing: border-box; 
-        }
-        /* Navbar */
-        .navbar { 
-            background: #f5f5f5; 
-            padding: 10px 20px; 
-            position: fixed; 
-            top: 0; 
-            width: 100%; 
-            z-index: 1000; 
-            border-bottom: 1px solid #e0e0e0; 
-            display: flex; 
-            justify-content: center; 
-        }
-        .navbar .navbar-content { 
-            display: flex; 
-            align-items: center; 
-            max-width: 1200px; 
-            width: 100%; 
-        }
-        .navbar .logo { 
-            margin-right: 20px; 
-        }
-        .navbar .logo img { 
-            width: 150px; 
-            height: auto; 
-        }
-        .navbar .nav-menu { 
-            display: flex; 
-            align-items: center; 
-            flex-grow: 1; 
-        }
-        .navbar .nav-menu a { 
-            color: #333; 
-            text-decoration: none; 
-            margin: 0 15px; 
-            font-weight: normal; 
-            font-size: 1.0em; 
-        }
-        .navbar .nav-menu a:hover, .navbar .nav-menu a.active { 
-            color: #3498db; 
-            transition: 0.3s; 
-        }
-        .navbar .navbar-toggle { 
-            display: none; 
-            background: #ecf0f1; 
-            border: none; 
-            padding: 5px 10px; 
-            color: #2c3e50; 
-            font-size: 1.2em; 
-            margin-left: 20px; 
-        }
-        /* Container with Side Space */
-        .container { 
-            display: flex; 
-            justify-content: center; 
-            min-height: calc(100vh - 110px); 
-            margin-top: 70px; 
-            padding: 0 20px; 
-        }
-        .content { 
-            max-width: 1200px; 
-            width: 100%; 
-        }
-        /* Main Content */
-        .content-wrapper { 
-            display: flex; 
-            flex: 1; 
-            border: 1px solid #e0e0e0; 
-        }
-        .main-content { 
-            flex: 1;
-            padding: 20px; 
-            background: #ffffff; 
-        }
-        .card { 
-            background: #ffffff; 
-            padding: 20px; 
-            margin-bottom: 20px; 
-            border-radius: 5px; 
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
-            border: 1px solid #e0e0e0; 
-        }
-        .news-list-wrapper { 
-            max-height: none;
-            overflow-y: visible;
-        }
-        .main-content ul { 
-            list-style: none; 
-            padding: 0; 
-        }
-        .main-content li { 
-            margin-bottom: 15px; 
-            font-size: 0.9em; 
-            line-height: 1.3; 
-            padding-left: 10px; 
-        }
-        .main-content li strong { 
-            color: #2c3e50; 
-        }
-        a { 
-            color: #3498db; 
-            text-decoration: none; 
-        }
-        a:hover { 
-            text-decoration: underline; 
-        }
-        footer {
-            text-align: center;
-            padding: 20px 0;
-            font-size: 0.9em;
-            color: #666;
-        }
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .navbar .logo { 
-                display: none; 
-            }
-            .navbar .navbar-content { 
-                justify-content: flex-start; 
-            }
-            .navbar .nav-menu { 
-                display: none; 
-                flex-direction: column; 
-                position: absolute; 
-                top: 50px; 
-                left: 0; 
-                width: 100%; 
-                background: #f5f5f5; 
-                padding: 10px 0; 
-            }
-            .navbar .nav-menu.active { 
-                display: flex; 
-            }
-            .navbar .navbar-toggle { 
-                display: block; 
-            }
-            .content { 
-                padding: 0; 
-            }
-            .content-wrapper { 
-                flex-direction: column; 
-            }
-        }
-    </style>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const toggleButton = document.querySelector('.navbar-toggle');
-            const navMenu = document.querySelector('.nav-menu');
-            toggleButton.addEventListener('click', function() {
-                navMenu.classList.toggle('active');
-            });
-
-            // Highlight current page link
-            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-            const navLinks = document.querySelectorAll('.nav-menu a');
-            navLinks.forEach(link => {
-                if (link.getAttribute('href') === currentPage) {
-                    link.classList.add('active');
-                }
-            });
-        });
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News | M. R. Hasan</title>
+<meta name="description" content="News from M. R. Hasan, newest first: papers, honors, talks, grants, and student milestones since 2014.">
+<link rel="canonical" href="https://mrhasan-ai.github.io/news.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="M. R. Hasan">
+<meta property="og:title" content="News | M. R. Hasan">
+<meta property="og:description" content="News from M. R. Hasan, newest first: papers, honors, talks, grants, and student milestones since 2014.">
+<meta property="og:url" content="https://mrhasan-ai.github.io/news.html">
+<meta property="og:image" content="https://mrhasan-ai.github.io/assets/images/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="News | M. R. Hasan">
+<meta name="twitter:description" content="News from M. R. Hasan, newest first: papers, honors, talks, grants, and student milestones since 2014.">
+<meta name="twitter:image" content="https://mrhasan-ai.github.io/assets/images/share-card.jpg">
+<meta name="theme-color" content="#F5B700">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69TBRJN82M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-69TBRJN82M');
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://mrhasan-ai.github.io/#person",
+   "name": "M. R. Hasan",
+   "alternateName": "Mohammad Rashedul Hasan",
+   "jobTitle": "Assistant Professor of Electrical and Computer Engineering",
+   "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Nebraska–Lincoln"
+   },
+   "url": "https://mrhasan-ai.github.io/",
+   "image": "https://mrhasan-ai.github.io/assets/images/Hasan-HAL-portrait.jpg",
+   "email": "mailto:hasan@unl.edu",
+   "sameAs": [
+    "https://github.com/mrhasan-ai"
+   ],
+   "knowsAbout": [
+    "Artificial intelligence",
+    "Vision-language models",
+    "Human-centered AI",
+    "Multimodal interaction"
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-    <!-- Navbar -->
-    <div class="navbar">
-        <div class="navbar-content">
-            <button class="navbar-toggle">☰</button>
-            <div class="logo">
-                <img src="assets/images/UNL-logo.jpg" alt="UNL Logo">
-            </div>
-            <div class="nav-menu">
-                <a href="index.html">Home</a>
-                <a href="teaching.html">Teaching</a>
-                <a href="research.html">Research</a>
-                <a href="publications.html">Publications</a>
-                <a href="people.html">People</a>
-                <a href="news.html">News</a>
-                <a href="talks.html">Talks</a>
-                <a href="awards.html">Awards</a>
-                <a href="about.html">About Me &amp; CV</a>
-            </div>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>M. R. Hasan</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="publications.html">Publications</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="people.html">People</a></li><li><a href="talks.html">Talks</a></li><li><a href="book.html">Book</a></li><li><a href="news.html" aria-current="page">News</a></li><li><a href="awards.html">Awards</a></li><li><a href="about.html">About &amp; CV</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<section class="nw-head"><div class="wrap">
+<h1>News</h1>
+<ul class="aw-jump" aria-label="Jump to a year"><li><a href="#y2026">2026</a></li><li><a href="#y2025">2025</a></li><li><a href="#y2024">2024</a></li><li><a href="#y2023">2023</a></li><li><a href="#y2022">2022</a></li><li><a href="#y2021">2021</a></li><li><a href="#y2020">2020</a></li><li><a href="#y2019">2019</a></li><li><a href="#y2018">2018</a></li><li><a href="#y2017">2017</a></li><li><a href="#y2016">2016</a></li><li><a href="#y2015">2015</a></li><li><a href="#y2014">2014</a></li></ul>
+</div></section>
+<div class="nw-bar"><div class="wrap">
+<div class="nw-filters" role="group" aria-label="Filter news by type">
+<button class="nw-f" type="button" data-k="all" aria-pressed="true">All <span class="n">124</span></button>
+<button class="nw-f" type="button" data-k="hl" aria-pressed="false"><span class="nw-dot hl" aria-hidden="true"></span>Highlights <span class="n">12</span></button>
+<button class="nw-f" type="button" data-k="hon" aria-pressed="false"><span class="nw-dot c-hon" aria-hidden="true"></span>Honors <span class="n">20</span></button>
+<button class="nw-f" type="button" data-k="pap" aria-pressed="false"><span class="nw-dot c-pap" aria-hidden="true"></span>Papers <span class="n">39</span></button>
+<button class="nw-f" type="button" data-k="talk" aria-pressed="false"><span class="nw-dot c-talk" aria-hidden="true"></span>Talks &amp; media <span class="n">32</span></button>
+<button class="nw-f" type="button" data-k="svc" aria-pressed="false"><span class="nw-dot c-svc" aria-hidden="true"></span>Grants &amp; service <span class="n">14</span></button>
+<button class="nw-f" type="button" data-k="lab" aria-pressed="false"><span class="nw-dot c-lab" aria-hidden="true"></span>Students <span class="n">19</span></button>
+</div>
+<p class="nw-count" id="nw-count" aria-live="polite">124 shown</p>
+</div></div>
+<div class="wrap nw-end">
+<section class="nw-yr" id="y2026" aria-labelledby="h2026">
+<h2 id="h2026">2026</h2>
+<ol class="nw-list">
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2026-11-14">14 Nov</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Discussed my book <i>Reconceiving AI: The World as an Apple or a Blue Orange</i> on the <a rel="noopener" href="https://newbooksnetwork.com/" target="_blank">New Books Network</a>, a podcast network devoted to conversations with authors about scholarly books. <a rel="noopener" href="https://newbooksnetwork.com/reconceiving-ai" target="_blank">Listen to the episode</a></div></li>
+<li class="nw-i c-hon hl" data-c="hon" data-hl="1"><time class="nw-d" datetime="2026-10-26">26 Oct</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Ranked <a rel="noopener" href="https://arrgreatreviewers.org/reviewer/Mohammad_Rashedul_Hasan1/" target="_blank">#5 in the January 2026 cycle and Top 100 overall</a> among 6,750 ACL Rolling Review reviewers, based on area chair recognition.</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2026-10-22">22 Oct</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Author event at <a rel="noopener" href="https://francieandfinch.com/event/visiting-author-mohammad-rashedul-hasan-reconceiving-ai-the-world-as-an-apple-or-a-blue-orange/" target="_blank">Francie &amp; Finch Bookshop</a> in downtown Lincoln for my book <i>Reconceiving AI: The World as an Apple or a Blue Orange</i>.</div></li>
+<li class="nw-i c-hon" data-c="hon" data-hl="0"><time class="nw-d" datetime="2026-10-09">9 Oct</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Recognized as a <strong>Top Reviewer</strong> at <a rel="noopener" href="https://neurips.cc/Conferences/2026" target="_blank">NeurIPS 2026</a>, the 40th Conference on Neural Information Processing Systems.</div></li>
+<li class="nw-i c-hon hl" data-c="hon" data-hl="1"><time class="nw-d" datetime="2026-10-07">7 Oct</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>My paper <i>The Person Multimodal AI Cannot Finish</i> received the <strong>Best Paper Award</strong> in the Blue Sky track at the <a rel="noopener" href="https://icmi.acm.org/2026/" target="_blank">28th International Conference on Multimodal Interaction (ICMI 2026)</a> in Naples, Italy, a competitive track for visionary research sponsored by the Computing Community Consortium. This follows my Blue Sky Best Paper Runner-up Award at ICMI 2025.</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2026-09-24">24 Sep</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Three papers accepted at <a rel="noopener" href="https://neurips.cc/Conferences/2026" target="_blank">NeurIPS 2026</a>, including two in the Position Track.</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2026-09-01">1 Sep</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Interviewed by <a rel="noopener" href="https://nebraskapublicmedia.org/en/news/news-articles/nebraskas-foster-care-system-is-improving-still-in-need-of-more-support/" target="_blank">NPR</a> on AI and predictive analytics in Nebraska's foster care system.</div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2026-08-29">29 Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>A paper by my mentee Edward Zhang, a high school student in the <a rel="noopener" href="https://yns.nebraska.edu/" target="_blank">Nebraska EPSCoR Young Nebraska Scientists</a> program, has been accepted at the <a rel="noopener" href="https://urtc.mit.edu/" target="_blank">2026 IEEE MIT Undergraduate Research Technology Conference</a>.</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2026-08-20">20 Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper <i>Complementing Text Serialization with Visual Encoding of Structured Temporal Data for Cross-Distribution Generalization</i> has been accepted at the <a rel="noopener" href="https://2026.emnlp.org/" target="_blank">2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026)</a>.</div></li>
+<li class="nw-i c-hon hl" data-c="hon" data-hl="1"><time class="nw-d" datetime="2026-08-17">17 Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>My book <a rel="noopener" href="https://www.amazon.com/Reconceiving-AI-World-Apple-Orange/dp/1041033419" target="_blank"><i>Reconceiving AI: The World as an Apple or a Blue Orange</i></a> is now available from CRC Press (Taylor &amp; Francis).</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2026-07-31">31 Jul</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>The UNL College of Engineering <a rel="noopener" href="https://engineering.unl.edu/news/260731/ece/hasan-cezanne-ai/" target="_blank">published a feature</a> on my forthcoming book and recent international honors.</div></li>
+<li class="nw-i c-hon" data-c="hon" data-hl="0"><time class="nw-d" datetime="2026-07-23">23 Jul</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Recognized as a <strong>Great Reviewer</strong> at <a rel="noopener" href="https://2026.aclweb.org/program/outstanding_reviewers/" target="_blank">ACL 2026</a>, the 64th Annual Meeting of the Association for Computational Linguistics.</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2026-05-15">15 May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper <i>AI Tool for Theory-Aligned Grading and Feedback of Student Reflections: Preliminary Findings for Monitoring</i> has been accepted at the <a rel="noopener" href="https://fie-conference.org/2026" target="_blank">IEEE Frontiers in Education Conference (FIE) 2026</a>.</div></li>
+<li class="nw-i c-hon" data-c="hon" data-hl="0"><time class="nw-d" datetime="2026-05-13">13 May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Recognized as a <strong>Silver Reviewer</strong> at <a rel="noopener" href="https://icml.cc/Conferences/2026/ProgramCommittee" target="_blank">ICML 2026</a>.</div></li>
+<li class="nw-i c-pap hl" data-c="pap" data-hl="1"><time class="nw-d" datetime="2026-04-30">30 Apr</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Two papers accepted at <a rel="noopener" href="https://icml.cc/" target="_blank">ICML 2026</a>. The position paper received <strong>spotlight designation</strong> (top 5% of submissions), introducing a framework developed from Cézanne's painting practice to critique multimodal AI evaluation.</div></li>
+<li class="nw-i c-lab hl" data-c="lab" data-hl="1"><time class="nw-d" datetime="2026-04-20">20 Apr</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>My first PhD student, <strong>Ahatsham Hayat</strong>, successfully defended his dissertation. He has accepted a postdoctoral position with the <a rel="noopener" href="https://datascience.harvard.edu/" target="_blank">Harvard Data Science Initiative</a> at Harvard Medical School. Congratulations, Ahatsham!</div></li>
+<li class="nw-i c-hon" data-c="hon" data-hl="0"><time class="nw-d" datetime="2026-03-06">6 Mar</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Received two awards at the conclusion of the College of Engineering's <i>Murder in the Makerspace</i> faculty workshop series on community-engaged research: <strong>1st Place, Outreach and Engagement Pitch</strong> and <strong>People's Choice Award, Outreach and Engagement Pitch</strong>.</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2026-03-02">2 Mar</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Presented an invited talk titled <i>What AI Gets Wrong About Human Experience and Why It Matters for Early Intervention</i> at <a rel="noopener" href="https://www.unmc.edu/chri/news/aiseminarseries.html" target="_blank">the UNMC Child Health Research Institute AI Seminar Series</a>.</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2026-02-08">8 Feb</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper <i>Human-Guided Generative AI for Proactive STEM Student Support</i> has been accepted at the <a rel="noopener" href="https://www.asee.org/events/Conferences-and-Meetings/2026-Annual-Conference-Exposition" target="_blank">2026 ASEE Annual Conference</a>.</div></li>
+<li class="nw-i c-hon" data-c="hon" data-hl="0"><time class="nw-d" datetime="2026-02-06">6 Feb</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Received the People's Choice Award for Best Program Pitch at the College of Engineering's <i>Murder in the Makerspace</i> faculty workshop series on community-engaged research.</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2026-01-03">3 Jan</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper <i>From Numbers to Narratives: Efficient Language Model-Based Detection for Safety-Critical Minority Classes</i> has been accepted at the <a rel="noopener" href="https://2026.eacl.org/" target="_blank">19th Conference of the European Chapter of the Association for Computational Linguistics (EACL)</a>.</div></li>
+</ol>
+</section>
+<section class="nw-yr" id="y2025" aria-labelledby="h2025">
+<h2 id="h2025">2025</h2>
+<ol class="nw-list">
+<li class="nw-i c-hon hl" data-c="hon" data-hl="1"><time class="nw-d" datetime="2025-10-15">15 Oct</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>My paper <a rel="noopener" href="https://dl.acm.org/doi/10.1145/3716553.3750735" target="_blank"><i>MUSE: A Multimodal, Generative, and Symbolic Framework for Human Experience Modeling</i></a> received the Best Paper (Runner-up) Award in the Blue Sky track at the <a rel="noopener" href="https://icmi.acm.org/2025/" target="_blank">27th International Conference on Multimodal Interaction (ICMI 2025)</a>, held in Canberra, Australia.</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2025-09-10">10 Sep</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper <i>Towards Reliable Reasoning in Large Vision-Language Models</i> has been accepted at the <a rel="noopener" href="https://www.icmla-conference.org/icmla25/" target="_blank">24th International Conference on Machine Learning and Applications (ICMLA 2025)</a>.</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2025-08-08">8 Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper <i>ConText-LE: Cross-Distribution Generalization for Longitudinal Experiential Data via Narrative-Based LLM Representations</i> has been accepted at the <a rel="noopener" href="https://2025.emnlp.org/" target="_blank">2025 Conference on Empirical Methods in Natural Language Processing (EMNLP 2025)</a>.</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2025-07-31">31 Jul &ndash; 1 Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Presented our paper at the <a rel="noopener" href="https://conll.org/" target="_blank">29th Conference on Computational Natural Language Learning (CoNLL 2025)</a>, part of the <a rel="noopener" href="https://2025.aclweb.org/" target="_blank">63rd Annual Meeting of the Association for Computational Linguistics (ACL)</a>, Vienna, Austria.</div></li>
+<li class="nw-i c-hon" data-c="hon" data-hl="0"><time class="nw-d" datetime="2025-07-07">7 Jul</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>My paper <i>MUSE: A Multimodal, Generative, and Symbolic Framework for Human Experience Modeling</i> has been selected for a <strong>Blue Sky Award</strong> at the <a rel="noopener" href="https://icmi.acm.org/2025/" target="_blank">27th International Conference on Multimodal Interaction (ICMI 2025)</a>, a competitive track for visionary research sponsored by the Computing Community Consortium.</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2025-06-25">25 Jun</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Presented an invited talk on our research advancing Multimodal AI Systems for social good at <a rel="noopener" href="https://nlp4social.github.io/NSG/speakers.html" target="_blank">the 3rd Symposium on NLP for Social Good 2025</a>.</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2025-05-28">28&ndash;29 May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Organized and delivered key presentations at a <a rel="noopener" href="https://newsroom.unl.edu/announce/coeupdates/18842/101692" target="_blank">two-day AI workshop, "Engineering AI 3.0: From Pattern Matching to Intelligent Reasoning,"</a> for the College of Engineering faculty at the University of Nebraska-Lincoln.</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2025-05-25">25 May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper on <i>Modeling behavioral engagement from qualitative longitudinal data via a three-tier LLM framework</i> has been accepted for presentation at the <a rel="noopener" href="https://conll.org/" target="_blank">29th Conference on Computational Natural Language Learning (CoNLL 2025)</a>.</div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2025-05-07">7 May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>Congratulations, Hunter Tridle, on receiving the 2025&ndash;2026 UCARE (Undergraduate Creative Activities and Research Experience) award!</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2025-04-01">1 Apr</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper on <i>Unlocking Optimal ORM Database Designs: Accelerated Tradeoff Analysis with Transformers</i> has been accepted for presentation at the <a rel="noopener" href="https://conf.researchr.org/home/fse-2025" target="_blank">2025 ACM International Conference on the Foundations of Software Engineering (FSE)</a>.</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2025-03-07">7 Mar</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Presented an <a rel="noopener" href="https://www.instagram.com/nebraskabiz/p/DHEbDVgBn0m/?img_index=5" target="_blank">invited talk</a> titled "<a rel="noopener" href="https://business.unl.edu/promo/emerging-tech/" target="_blank">The AI Alignment Problem: Technical Challenges and Society Implications</a>" at UNL College of Business' Emerging Technology Conference.</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2025-03-07">7 Mar</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper on utilizing large language models for forecasting student engagement in STEM education has been accepted at the 2025 ASEE Annual Conference.</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2025-02-27">27 Feb</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>My <a rel="noopener" href="https://www.nebraskanewsservice.net/ai-sparks-debate-over-educational-ethics-on-unl-campus/video_2a7b8e14-f585-11ef-b14a-370900fc0766.html" target="_blank">interview on AI in education and ethics</a> aired on The Nebraska News Service, a UNL College of Journalism initiative.</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2025-02-02">2 Feb</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper on <i>A Meta-Thinking Approach to Mitigating Linguistic Sycophancy in Vision-Language Models</i> has been accepted for presentation at the <a rel="noopener" href="https://pakdd2025.org/" target="_blank">29th Pacific-Asia Conference on Knowledge Discovery and Data Mining (PAKDD)</a>.</div></li>
+</ol>
+</section>
+<section class="nw-yr" id="y2024" aria-labelledby="h2024">
+<h2 id="h2024">2024</h2>
+<ol class="nw-list">
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2024-11-29">29 Nov</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper on <i>A Context-Aware Approach for Enhancing Data Imputation with Pre-trained Language Models</i> has been accepted for presentation at <a rel="noopener" href="https://aclanthology.org/2025.coling-main.380/" target="_blank">the 31st International Conference on Computational Linguistics (COLING 2025)</a>.</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2024-10-17">17 Oct</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Presented an invited talk titled <a rel="noopener" href="https://newsroom.unl.edu/announce/dber/17980/97522" target="_blank">"The Future is Now &ndash; Transforming STEM Education by Leveraging Generative AI to Model Longitudinal Experiential Data"</a> at UNL's Discipline-Based Education Research seminar.</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2024-09-09">9 Sep</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper on <i>Leveraging Language Models for Analyzing Experiential Time-Series Data in Education</i> has been accepted at <a rel="noopener" href="https://www.icmla-conference.org/icmla24/index.php" target="_blank">the 2024 International Conference on Machine Learning and Applications (ICMLA)</a>.</div></li>
+<li class="nw-i c-svc hl" data-c="svc" data-hl="1"><time class="nw-d" datetime="2024-08-23">23 Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Grants &amp; service: </span>Selected by UNL Chancellor to join a new AI Task Force convened by President Dr. Jeffrey P. Gold. This task force, including experts from all four University of Nebraska campuses, will focus on advancing generative AI and fostering inter-campus collaboration.</div></li>
+<li class="nw-i c-svc" data-c="svc" data-hl="0"><time class="nw-d" datetime="2024-07-31">31 Jul</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Grants &amp; service: </span>Awarded NSF supplemental funding to develop a generative AI tool, using NLP and LLMs to improve the generation of theory-based feedback.</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2024-06-23">23&ndash;26 Jun</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Presented our paper on <a rel="noopener" href="https://nemo.asee.org/public/conferences/344/papers/42205/view" target="_blank">enhancing zero-shot learning capabilities of Large Language Models</a> at the 2024 ASEE (American Society for Engineering Education) Annual Conference in Portland, Oregon</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2024-06-20">20 Jun</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Delivered a tutorial titled "How Can AI Innovations Drive Effective Healthcare Applications?" at <a rel="noopener" href="/heartsounds-ai-workshop/" target="_blank">the Heartland Workshop on Heart Sounds and AI</a>, hosted by the University of Nebraska Medical Center</div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2024-05-05">5 May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>Congratulations, Helen Martinez, on receiving the 2024-2025 UCARE (Undergraduate Creative Activities and Research Experience) award!</div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2024-04-17">17 Apr</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>Congratulations, Ahatsham, on being awarded the Dean's Fellowship for the 2025&ndash;2026 academic year!</div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2024-04-17">17 Apr</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>Congratulations, Ahatsham, on being awarded the College of Engineering Milton E. Mohr Fellowship for the academic year 2024-25!</div></li>
+<li class="nw-i c-talk hl" data-c="talk" data-hl="1"><time class="nw-d" datetime="2024-04-17">17 Apr</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Presented a keynote speech titled <a rel="noopener" href="https://www.youtube.com/watch?v=4YT49S5ozzk" target="_blank">"The Future is Behind Us: Close Encounters of the First Kind with Artificial Intelligence"</a> at <a rel="noopener" href="https://nebraskadataconference2024.sched.com/" target="_blank">the Nebraska Data Conference</a> hosted by the Nebraska Department of Education</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2024-04-15">15 Apr</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper on <i>Enhancing Transfer Learning for Early Forecasting of Academic Performance by Contextualizing Language Models</i> has been accepted for presentation at <a rel="noopener" href="https://sig-edu.org/bea/2024#accepted-papers" target="_blank">the 19th NAACL (North American Chapter of the Association for Computational Linguistics) Workshop on Innovative Use of NLP for Building Educational Applications</a></div></li>
+<li class="nw-i c-svc" data-c="svc" data-hl="0"><time class="nw-d" datetime="2024-04">Apr</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Grants &amp; service: </span>Participated in an NSF panel focused on Natural Language Processing</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2024-03-26">26 Mar</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Participated as a speaker in UNL Office of Research and Innovation's Faculty Connector Program <a rel="noopener" href="https://events.unl.edu/eas/2024/03/26/177579/" target="_blank">Panel Discussion on the use of AI in research and creative endeavors</a></div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2024-03-22">22 Mar</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Gave a talk on "Navigating the Rapidly Evolving Terrain of AI Research" at the Advisory Board Meeting of the Department of Electrical and Computer Engineering at UNL</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2024-03-13">13 Mar</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Our research on AI-based intervention systems is spotlighted in <a rel="noopener" href="https://www.the74million.org/article/ai-support-can-prevent-college-students-from-failing-stem-classes-study-shows/" target="_blank">The 74</a></div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2024-03-10">10 Mar</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper on enhancing zero-shot learning capabilities of Large Language Models has been accepted at the 2024 ASEE (American Society for Engineering Education) Annual Conference</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2024-02-22">22 Feb</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Gave a talk on <a rel="noopener" href="/downloads/files/ECE%20Graduate%20Seminar-2024-Fall.pdf" target="_blank">"Can Language Models Serve as Interfaces in the Design of Intelligent Systems?"</a> at UNL's Department of Electrical and Computer Engineering's Graduate student seminar</div></li>
+</ol>
+</section>
+<section class="nw-yr" id="y2023" aria-labelledby="h2023">
+<h2 id="h2023">2023</h2>
+<ol class="nw-list">
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2023-12-15">15 Dec</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>My <a rel="noopener" href="https://www.nebraskanewsservice.net/multimedia/podcasts/ai-a-podcast-about-the-modern-use-of-artificial-intelligence/article_a1440dc1-b76b-5930-9009-567c8dd47374.html" target="_blank">interview on the use of Artificial Intelligence in academia</a> was featured on Nebraska News Service's AI Podcast at UNL’s College of Journalism and Mass Communications’ Experience Lab</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2023-12-10">10&ndash;16 Dec</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Attended the <a rel="noopener" href="https://neurips.cc/" target="_blank">2023 Conference on Neural Information Processing Systems (NeurIPS)</a> to present our paper at the <a rel="noopener" href="https://gaied.org/neurips2023/#:~:text=the%20latest%20content.-,Overview,generative%20AI%20for%20enhancing%20education." target="_blank">Generative AI for Education (GAIED) Workshop</a></div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2023-11-15">15 Nov</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Joined a <a rel="noopener" href="https://research.unl.edu/blog/panelists-offer-tips-advice-on-grand-challenges-projects/" target="_blank">panel discussion at UNL as a speaker</a> to suggest strategies to Nebraska researchers for developing a winning Grand Challenges proposal</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2023-11-13">13 Nov</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>A story on the impact of our AI research is published in <a rel="noopener" href="https://news.unl.edu/newsrooms/today/article/experiment-finds-ai-based-intervention-helps-undergrads-pass-stem-course/" target="_blank">the UNL Nebraska Today's "Pocket Science" series</a></div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2023-11-09">9 Nov</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Gave a talk on "Towards a Human-First AI: My Journey with Hal 2.0" at <a rel="noopener" href="https://research.unl.edu/blog/tan-wins-faculty-slam-clinches-cojmcs-three-peat/" target="_blank">the Faculty Research and Creativity Slam in UNL’s annual Nebraska Research Days</a></div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2023-11-08">8 Nov</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Gave a talk on <a rel="noopener" href="/downloads/files/2023-MME%20Seminar-Hasan.pdf" target="_blank">"Decoding Language Models: Unveiling Challenges in Building Intelligent Applications"</a> at UNL's Department of Mechanical and Materials Engineering Pierson Graduate seminar</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2023-10-19">19 Oct</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Selected to give a talk on my research on Generative AI and Language Models at <a rel="noopener" href="https://newsroom.unl.edu/announce/coeupdates/16497/91222" target="_blank">UNL’s annual Nebraska Research Days</a>. A link to the <a rel="noopener" href="https://www.youtube.com/watch?embeds_referring_euri=https%3A%2F%2Fresearch.unl.edu%2F&amp;embeds_referring_origin=https%3A%2F%2Fresearch.unl.edu&amp;source_ve_path=MzY4NDIsMTY0OTksMjg2NjQsMTY0NTAz&amp;feature=emb_share&amp;v=HSA9uXhPXc0" target="_blank">teaser video</a></div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2023-10-18">18 Oct</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper titled "The Power of Personalization and Contextualization: Early Student Performance Forecasting with Language Models" is accepted at the <a rel="noopener" href="https://gaied.org/neurips2023/#:~:text=the%20latest%20content.-,Overview,generative%20AI%20for%20enhancing%20education." target="_blank">NeurIPS'23 Workshop on Generative AI for Education (GAIED)</a></div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2023-09-15">15 Sep</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Gave an invited talk on Generative AI and Large Language Models at <a rel="noopener" href="https://www.bairdholm.com/events/baird-holms-2023-technology-and-data-protection-forum/" target="_blank">Baird Holm’s 2023 Technology and Data Protection Forum</a></div></li>
+<li class="nw-i c-svc hl" data-c="svc" data-hl="1"><time class="nw-d" datetime="2023-08-28">28 Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Grants &amp; service: </span>We received the <a rel="noopener" href="https://research.unl.edu/grandchallenges/2023-planning-grant-teams/" target="_blank">2023 UNL Grand Challenges Planning Grant Award</a> for our research on Participatory Artificial Intelligence for behavior change to improve climate resilience and food security via a tribal non-tribal community partnership</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2023-08-09">9 Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Gave a presentation on "ChatGPT and Limits of AI" to the Lincoln Public Schools (LPS) science teachers at the UNL-LPS STEM Connector event</div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2023-08">Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>Chinh Hoang joined my lab as a Ph.D. student. Welcome!</div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2023-08">Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>Congratulations to Nathan Roberts and Sharif Akil for obtaining the 2023-2024 UCARE (Undergraduate Creative Activities and Research Experience) award!</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2023-07-19">19 Jul</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our article on AI-based intervention is published in PLoS One</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2023-07-13">13 Jul</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Gave an invited talk on "Modern AI, its discontents, and how I am using it for social good" at LES (Lincoln Electric System)'s PluggedIn event which is targeted for a future leadership development group</div></li>
+<li class="nw-i c-hon" data-c="hon" data-hl="0"><time class="nw-d" datetime="2023-07-06">6 Jul</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Received the Research Development Fellows Program (RDFP) Award</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2023-06-25">25&ndash;28 Jun</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Presented our paper on the Trajectory-Clustering Framework for Assessing AI-Based Adaptive Interventions at the 2023 ASEE (American Society for Engineering Education) Annual Conference in Baltimore, Maryland</div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2023-06-09">9 Jun</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>Congratulations Ahatsham for obtaining the <a rel="noopener" href="https://hcc.unl.edu/david-swanson-memorial-osg-travel-award" target="_blank">David Swanson Memorial Open Science Grid (OSG) Travel Award</a>!</div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2023-05-30">30 May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>Congratulations to Keyik Annagulyyeva and Yusup Orazov for obtaining the UCARE (Undergraduate Creative Activities and Research Experience) award! Welcome to the team</div></li>
+<li class="nw-i c-hon" data-c="hon" data-hl="0"><time class="nw-d" datetime="2023-05-23">23 May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Received the Faculty Affairs award for the External Mentoring Program</div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2023-05-19">19 May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>My undergraduate research assistant Nathan Roberts received the <a rel="noopener" href="https://news.unl.edu/newsrooms/today/article/undergraduate-and-graduate-research-days-winners-announced/" target="_blank">Undergraduate Honors Award for the most original research</a> in the 2023 Student Research Days Poster Sessions and Creative Exhibitions. Congratulations, Nathan!</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2023-04-03">3 Apr</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper on AI-based adaptive interventions has been accepted at the 2023 ASEE (American Society for Engineering Education) Annual Conference</div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2023-03-28">28 Mar</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>My undergraduate research assistant Nathan Roberts (sponsored by UCARE) presented <a rel="noopener" href="/downloads/files/Nathan-2023%20Spring%20Student%20Research%20Days.pdf" target="_blank">a poster</a> on his research on the generalizability of deep learning vision models during the UNL 2023 Spring Student Research Days. Well done, Nathan!</div></li>
+<li class="nw-i c-hon hl" data-c="hon" data-hl="1"><time class="nw-d" datetime="2023-03-24">24 Mar</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Received the <a rel="noopener" href="/downloads/events/FacultyStaffAwards/2023-Engineering-EmployeeAwardRecipients.pdf" target="_blank">2023 College of Engineering Holling Family Distinguished Teaching Award for Excellence in Inclusive Teaching</a></div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2023-02-26">26 Feb</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>My interview on <a rel="noopener" href="https://www.youtube.com/watch?v=-67Ni3CMZEA&amp;t=4s" target="_blank">Artificial Intelligence and Ethics</a> was hosted on a UNL podcast</div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2023-01">Jan</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>Ahatsham joined my lab as a Ph.D. student. Welcome!</div></li>
+</ol>
+</section>
+<section class="nw-yr" id="y2022" aria-labelledby="h2022">
+<h2 id="h2022">2022</h2>
+<ol class="nw-list">
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2022-12-11">11&ndash;15 Dec</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Presented our paper on self-supervised learning (SSL) at the <a rel="noopener" href="https://www.icmla-conference.org/icmla22/" target="_blank">21st IEEE International Conference in Machine Learning and Applications (ICMLA)</a> in Nassau, Bahamas</div></li>
+<li class="nw-i c-hon" data-c="hon" data-hl="0"><time class="nw-d" datetime="2022-10-19">19 Oct</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Received the UNL College of Engineering (COE) 2021-2022 Research Excellence Award</div></li>
+<li class="nw-i c-hon" data-c="hon" data-hl="0"><time class="nw-d" datetime="2022-10-03">3 Oct</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Selected as the <a rel="noopener" href="https://research.unl.edu/blog/ored-selects-2022-23-research-development-fellows-program-cohort/" target="_blank">2022-2023 Research Development Fellows Program (RDFP) fellow</a> at UNL</div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2022-09-07">7 Sep</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>Congratulations Nathan Roberts for obtaining the UCARE (Undergraduate Creative Activities and Research Experience) award! Welcome to the team</div></li>
+<li class="nw-i c-svc" data-c="svc" data-hl="0"><time class="nw-d" datetime="2022-09-02">2 Sep</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Grants &amp; service: </span>Received a grant from the <a rel="noopener" href="https://mailchi.mp/unl/november2022_ngtc_newsletter-13884473?e=[UNIQID]" target="_blank">Nebraska Governance and Technology Center (NGTC)</a> at the UNL for preliminary research on building an AI to combat misinformation in social media</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2022-09-02">2 Sep</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper titled "Self-Supervised Learning in the Twilight of Noisy Real-World Datasets" has been accepted at the <a rel="noopener" href="https://www.icmla-conference.org/icmla22/" target="_blank">21st IEEE International Conference on Machine Learning and Applications (ICMLA)</a></div></li>
+<li class="nw-i c-svc" data-c="svc" data-hl="0"><time class="nw-d" datetime="2022-09-02">2 Sep</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Grants &amp; service: </span>Received <a rel="noopener" href="https://rdar.unl.edu/voucher-awardees" target="_blank">a grant from UNL's Longitudinal Networks Core (LNC)</a> for preliminary research on the AI-based psychological intervention system</div></li>
+<li class="nw-i c-svc" data-c="svc" data-hl="0"><time class="nw-d" datetime="2022-09">Sep</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Grants &amp; service: </span>Served as an NSF panelist</div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2022-08-05">5 Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>My student Thomas Walton (Summer 2022 UCARE) presented <a rel="noopener" href="/downloads/files/Poster-Tom.pdf" target="_blank">a poster</a> on his research on the neural network during the UNL COE Summer Undergraduate Research Fair (SURF). Well done, Tom!</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2022-07-25">25 Jul</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Story of our NSF-sponsored research on AI for behavioral intervention is published in the <a rel="noopener" href="https://news.unl.edu/newsrooms/today/article/husker-researchers-developing-ai-based-app-to-boost-stem-grades/" target="_blank">Nebraska Today</a></div></li>
+<li class="nw-i c-svc" data-c="svc" data-hl="0"><time class="nw-d" datetime="2022-06-21">21 Jun</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Grants &amp; service: </span>Received the UNL Collaboration Initiative Grant. Role: Co-PI. Project: An Innovative AI-Augmented Real-Time Remote Access Engineering Lab Using Robotics and Computer Vision</div></li>
+<li class="nw-i c-svc" data-c="svc" data-hl="0"><time class="nw-d" datetime="2022-06-07">7 Jun</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Grants &amp; service: </span>Received the UNL Collaboration Initiative Grant. Role: Co-PI. Project: Artificial intelligence-based condition monitoring and fault detection for power system equipment</div></li>
+<li class="nw-i c-svc" data-c="svc" data-hl="0"><time class="nw-d" datetime="2022-06-01">1&ndash;3 Jun</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Grants &amp; service: </span>Attended the <a rel="noopener" href="https://www.aaas-iuse.org/" target="_blank">NSF AAAS-Improving Undergraduate STEM Education (IUSE) Initiative summit</a> in Washington DC</div></li>
+<li class="nw-i c-svc" data-c="svc" data-hl="0"><time class="nw-d" datetime="2022-05-12">12 May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Grants &amp; service: </span>Session chair at the <a rel="noopener" href="https://aamas2022-conference.auckland.ac.nz/program/program-overview/" target="_blank">2022 International Conference on Autonomous Agents and Multiagent Systems (AAMAS)</a></div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2022-03-23">23 Mar</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>Congratulations Thomas Walton for obtaining the Summer 2022 UCARE award!</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2022-02-13">13 Feb</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Article accepted in the <a rel="noopener" href="https://doi.org/10.1080/15472450.2022.2074791" target="_blank">Journal of Intelligent Transportation Systems: Technology, Planning, and Operations</a></div></li>
+<li class="nw-i c-svc" data-c="svc" data-hl="0"><time class="nw-d" datetime="2022-01-17">17 Jan</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Grants &amp; service: </span>Submitted 3 grant applications for AI-based projects to <a rel="noopener" href="https://nebraska.edu/-/media/projects/unca/docs/collaboration-initiative/collaboration-initiative-2021-2022-rfa.pdf?la=en" target="_blank">the UNL Collaboration Initiative</a></div></li>
+</ol>
+</section>
+<section class="nw-yr" id="y2021" aria-labelledby="h2021">
+<h2 id="h2021">2021</h2>
+<ol class="nw-list">
+<li class="nw-i c-svc hl" data-c="svc" data-hl="1"><time class="nw-d" datetime="2021-12-17">17 Dec</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Grants &amp; service: </span>Received a grant from the <a rel="noopener" href="https://nsf.gov/awardsearch/showAward?AWD_ID=2142558&amp;HistoricalAwards=false" target="_blank">National Science Foundation (NSF) for designing an AI-based psychological just-in-time intervention system to improve STEM performance</a></div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2021-12-15">15 Dec</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Presented our paper at the <a rel="noopener" href="https://www.wi-iat.com/wi-iat2021/pdf/WI-IAT-21-Tech-Program.pdf" target="_blank">20th IEEE/WIC/ACM International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT 2021)</a></div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2021-12-01">1 Dec</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>Congratulations to Rojina Deuja for successfully defending her M.S. thesis on <em>Semantically Meaningful Sentence Embeddings</em></div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2021-11-08">8 Nov</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Presented our paper at the <a rel="noopener" href="https://aclanthology.org/2021.emnlp-main.485/" target="_blank">2021 Conference on Empirical Methods in Natural Language Processing (EMNLP 2021)</a></div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2021-11-04">4 Nov</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Joined a panel discussion on <i>Racial Bias in Artificial Intelligence Models</i> as part of the Cooper Community Conversation at the UNL</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2021-10-21">21 Oct</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Paper accepted at the 20th IEEE/WIC/ACM International Joint Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT 2021)</div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2021-09-24">24 Sep</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Talk given at the <a rel="noopener" href="https://www.leadershiplincoln.org/" target="_blank">Youth Leadership Lincoln seminar "Arts and Media"</a> on <i>My Students, Online Misinformation, and AI</i></div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2021-08-26">26 Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Paper accepted at the 2021 Conference on Empirical Methods in Natural Language Processing (EMNLP 2021)</div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2021-07-28">28 Jul</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Article published in <a rel="noopener" href="https://doi.org/10.1016/j.mlwa.2021.100124" target="_blank">the Journal of Machine Learning With Applications</a></div></li>
+<li class="nw-i c-hon" data-c="hon" data-hl="0"><time class="nw-d" datetime="2021-05-13">13 May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Received the UNL <a rel="noopener" href="https://newsroom.unl.edu/announce/cse/12943/74982" target="_blank">CSE Department Students Choice Award for Outstanding Teaching of Graduate-Level Courses</a></div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2021-04-22">22 Apr</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>Congratulations to Atharva Tendle for successfully defending his M.S. thesis on <em>"The Revolution Will Not be Supervised": An Investigation of the Efficacy and Reasoning Process of Self-Supervised Representations</em></div></li>
+<li class="nw-i c-lab" data-c="lab" data-hl="0"><time class="nw-d" datetime="2021-04-13">13 Apr</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Students: </span>Congratulations to Yuanzhi Chen for successfully defending his M.S. thesis on <em>Towards a Machine Learning-based Generalizable Framework for Detecting COVID-19 Misinformation on Social Media</em></div></li>
+<li class="nw-i c-svc" data-c="svc" data-hl="0"><time class="nw-d" datetime="2021-04-06">6 Apr</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Grants &amp; service: </span>Received a grant from the <a rel="noopener" href="https://news.unl.edu/newsrooms/today/article/nebraska-governance-and-technology-center-announces-new-supplemental/" target="_blank">Nebraska Governance and Technology Center (NGTC)</a> at the UNL for developing a Deep Learning framework to identify health-related misinformation from online social media</div></li>
+</ol>
+</section>
+<section class="nw-yr" id="y2020" aria-labelledby="h2020">
+<h2 id="h2020">2020</h2>
+<ol class="nw-list">
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2020-11-13">13 Nov</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Talk given at the <a rel="noopener" href="https://www.infotec.org/" target="_blank">INFOTEC Conference by AIM Institute</a> on <i>Challenges of AI to Detect Misinformation</i></div></li>
+</ol>
+</section>
+<section class="nw-yr" id="y2019" aria-labelledby="h2019">
+<h2 id="h2019">2019</h2>
+<ol class="nw-list">
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2019-10">Oct</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Paper accepted at the <a rel="noopener" href="https://ieeexplore.ieee.org/document/9071130" target="_blank">2019 International Conference on Computational Science and Computational Intelligence (CSCI 2019)</a></div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2019-08">Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Our paper is presented by Mohamed Aly (undergraduate research assistant) at the <a rel="noopener" href="https://csce.ucmss.com/cr/books/2019/LFS/CSREA2019/FEC7082.pdf" target="_blank">15th International Conference on Frontiers in Education: Computer Science and Computer Engineering (FECS 2019), Las Vegas, USA</a></div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2019-05">May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Presented our paper at the <a rel="noopener" href="https://www.ifaamas.org/Proceedings/aamas2019/pdfs/p1533.pdf" target="_blank">18th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2019), Montreal, Canada</a></div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2019-05">May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Poster presented at the <a rel="noopener" href="https://www.ifaamas.org/Proceedings/aamas2019/pdfs/p2009.pdf" target="_blank">18th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2019), Montreal, Canada</a></div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2019-03">Mar</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Article published in the <a rel="noopener" href="https://doi.org/10.1007/s10458-018-9397-9" target="_blank">Journal of Autonomous Agents and Multiagent Systems</a></div></li>
+</ol>
+</section>
+<section class="nw-yr" id="y2018" aria-labelledby="h2018">
+<h2 id="h2018">2018</h2>
+<ol class="nw-list">
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2018-10-24">24 Oct</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Talk given on <a rel="noopener" href="https://newsroom.unl.edu/announce/nextatnebraska/8666/49995" target="_blank">"Technology &amp; Democratic Engagement" at the Broader Considerations of Technology Series Public Lecture organized by UNL CSE Ambassadors</a></div></li>
+<li class="nw-i c-talk" data-c="talk" data-hl="0"><time class="nw-d" datetime="2018-04-04">4 Apr</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Talks &amp; media: </span>Talk given on <a rel="noopener" href="https://newsroom.unl.edu/announce/cse/7893/45196" target="_blank">"AI &amp; Employment" at the Broader Considerations of Technology Series Public Lecture organized by UNL CSE Ambassadors</a></div></li>
+</ol>
+</section>
+<section class="nw-yr" id="y2017" aria-labelledby="h2017">
+<h2 id="h2017">2017</h2>
+<ol class="nw-list">
+<li class="nw-i c-hon" data-c="hon" data-hl="0"><time class="nw-d" datetime="2017-05">May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Received the UNL <a rel="noopener" href="https://computing.unl.edu/2017-cse-awards-winners-announced-0" target="_blank">CSE Department Students Choice Award for Outstanding Teaching of Undergraduate-Level Courses</a></div></li>
+</ol>
+</section>
+<section class="nw-yr" id="y2016" aria-labelledby="h2016">
+<h2 id="h2016">2016</h2>
+<ol class="nw-list">
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2016-08">Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Paper accepted at the <a rel="noopener" href="https://ieeexplore.ieee.org/document/7795856" target="_blank">19th International IEEE Conference on Intelligent Transportation Systems (ITSC 2016)</a></div></li>
+</ol>
+</section>
+<section class="nw-yr" id="y2015" aria-labelledby="h2015">
+<h2 id="h2015">2015</h2>
+<ol class="nw-list">
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2015-12">Dec</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Presented our paper at the <a rel="noopener" href="https://ieeexplore.ieee.org/document/7397345" target="_blank">2015 IEEE/WIC/ACM International Conference on Intelligent Agent Technology (IAT-2015)</a></div></li>
+<li class="nw-i c-hon" data-c="hon" data-hl="0"><time class="nw-d" datetime="2015-05">May</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Received the UNL <a rel="noopener" href="https://newsroom.unl.edu/announce/cse/4375/24583" target="_blank">CSE Department Students Choice Award for Outstanding Teaching of Undergraduate-Level Courses</a></div></li>
+<li class="nw-i c-hon" data-c="hon" data-hl="0"><time class="nw-d" datetime="2015-02">Feb</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Received the <a rel="noopener" href="https://www.unl.edu/english/faculty-staff-honored-contributions-students" target="_blank">UNL Parents Association Award (Certificate of Recognition for Contributions to Students)</a></div></li>
+<li class="nw-i c-pap" data-c="pap" data-hl="0"><time class="nw-d" datetime="2015-01">Jan</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Papers: </span>Presented our paper at the <a rel="noopener" href="https://dl.acm.org/doi/10.5555/2886521.2886608" target="_blank">29th AAAI Conference on Artificial Intelligence, Austin, Texas</a></div></li>
+</ol>
+</section>
+<section class="nw-yr" id="y2014" aria-labelledby="h2014">
+<h2 id="h2014">2014</h2>
+<ol class="nw-list">
+<li class="nw-i c-hon hl" data-c="hon" data-hl="1"><time class="nw-d" datetime="2014-08">Aug</time><span class="nw-dot" aria-hidden="true"></span><div class="nw-t"><span class="nw-vh">Honors: </span>Joined the UNL as <a rel="noopener" href="https://newsroom.unl.edu/announce/cse/3606/19923" target="_blank">an Assistant Professor of Practice in the Department of Computer Science and Engineering (CSE)</a></div></li>
+</ol>
+</section>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>M. R. Hasan</h2>
+        <address>
+          Department of Electrical and Computer Engineering<br>
+          University of Nebraska–Lincoln<br>
+          Scott Engineering Center C290EE<br>
+          844 N 16th Street, Lincoln, NE 68588
+        </address>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hasan@unl.edu">hasan@unl.edu</a></li>
+          <li><a href="mailto:hasan@unl.edu?subject=Speaking%20or%20media%20inquiry">Speaking and media</a></li>
+          <li><a href="https://github.com/mrhasan-ai" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
     </div>
-
-    <div class="container">
-        <div class="content">
-            <div class="content-wrapper">
-                <!-- Main Content -->
-                <div class="main-content">
-                    <div class="card">
-                        <h2>AI &amp; Research Updates</h2>
-                        <hr style="border: 0; height: 1px; background: #e0e0e0; margin: 20px 0;">
-                        <div class="news-list-wrapper">
-                            <ul>
-
-                                <li><strong>14 November 2026</strong> Discussed my book <i>Reconceiving AI: The World as an Apple or a Blue Orange</i> on the <a href="https://newbooksnetwork.com/" target="_blank">New Books Network</a>, a podcast network devoted to conversations with authors about scholarly books. <a href="https://newbooksnetwork.com/reconceiving-ai" target="_blank"> [Episode]</a></li>
-
-
-                                <li><strong>26 October 2026</strong> Ranked <a href="https://arrgreatreviewers.org/reviewer/Mohammad_Rashedul_Hasan1/" target="_blank">#5 in the January 2026 cycle and Top 100 overall</a> among 6,750 ACL Rolling Review reviewers, based on area chair recognition.</li>
-                                
-                                <li><strong>22 October 2026</strong> Author event at <a href="https://francieandfinch.com/event/visiting-author-mohammad-rashedul-hasan-reconceiving-ai-the-world-as-an-apple-or-a-blue-orange/" target="_blank">Francie & Finch Bookshop</a> in downtown Lincoln for my book <i>Reconceiving AI: The World as an Apple or a Blue Orange</i>.</li>
-                                
-                                <li><strong>9 October 2026</strong> Recognized as a <strong>Top Reviewer</strong> at <a href="https://neurips.cc/Conferences/2026" target="_blank">NeurIPS 2026</a>, the 40th Conference on Neural Information Processing Systems.</li>
-
-                                <li><strong>7 October 2026</strong> My paper <i>The Person Multimodal AI Cannot Finish</i> received the <strong>Best Paper Award</strong> in the Blue Sky track at the <a href="https://icmi.acm.org/2026/" target="_blank">28th International Conference on Multimodal Interaction (ICMI 2026)</a> in Naples, Italy, a competitive track for visionary research sponsored by the Computing Community Consortium. This follows my Blue Sky Best Paper Runner-up Award at ICMI 2025.</li>
-                                
-                                <li><strong>24 September 2026</strong> Three papers accepted at <a href="https://neurips.cc/Conferences/2026" target="_blank">NeurIPS 2026</a>, including two in the Position Track.</li>
-
-                                <li><strong>1 September 2026</strong> Interviewed by <a href="https://nebraskapublicmedia.org/en/news/news-articles/nebraskas-foster-care-system-is-improving-still-in-need-of-more-support/" target="_blank">NPR</a> on AI and predictive analytics in Nebraska's foster care system.</li>
-                                
-                                <li><strong>29 August 2026</strong> A paper by my mentee Edward Zhang, a high school student in the <a href="https://yns.nebraska.edu/" target="_blank">Nebraska EPSCoR Young Nebraska Scientists</a> program, has been accepted at the <a href="https://urtc.mit.edu/" target="_blank">2026 IEEE MIT Undergraduate Research Technology Conference</a>.</li>
-                                <li><strong>20 August 2026</strong> Our paper <i>Complementing Text Serialization with Visual Encoding of Structured Temporal Data for Cross-Distribution Generalization</i> has been accepted at the <a href="https://2026.emnlp.org/" target="_blank">2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026)</a>.</li>
-
-                                <li><strong>17 August 2026</strong> My book <a href="https://www.amazon.com/Reconceiving-AI-World-Apple-Orange/dp/1041033419" target="_blank"><i>Reconceiving AI: The World as an Apple or a Blue Orange</i></a> is now available from CRC Press (Taylor & Francis).</li>
-
-                                <li><strong>31 July 2026</strong> The UNL College of Engineering <a href="https://engineering.unl.edu/news/260731/ece/hasan-cezanne-ai/" target="_blank">published a feature</a> on my forthcoming book and recent international honors.</li>
-                                
-                                <li><strong>23 July 2026</strong> Recognized as a <strong>Great Reviewer</strong> at <a href="https://2026.aclweb.org/program/outstanding_reviewers/" target="_blank">ACL 2026</a>, the 64th Annual Meeting of the Association for Computational Linguistics.</li>
-                                
-                                <!--<li><strong>24 June 2026</strong> My paper <i>The Person Multimodal AI Cannot Finish</i> has been selected for a <strong>Blue Sky Award</strong> at the <a href="https://icmi.acm.org/2026/sessions/#blue-sky-papers" target="_blank">28th International Conference on Multimodal Interaction (ICMI 2026)</a>, a competitive track for visionary research sponsored by the Computing Community Consortium. This follows my Blue Sky Award at ICMI 2025.</li>-->
-
-                                <li><strong>15 May 2026</strong> Our paper <i>AI Tool for Theory-Aligned Grading and Feedback of Student Reflections: Preliminary Findings for Monitoring</i> has been accepted at the <a href="https://fie-conference.org/2026" target="_blank">IEEE Frontiers in Education Conference (FIE) 2026</a>.</li>
-
-                                <li><strong>13 May 2026</strong> Recognized as a <strong>Silver Reviewer</strong> at <a href="https://icml.cc/Conferences/2026/ProgramCommittee" target="_blank">ICML 2026</a>.</li>
-
-                                <li><strong>30 April 2026</strong> Two papers accepted at <a href="https://icml.cc/" target="_blank">ICML 2026</a>. The position paper received <strong>spotlight designation</strong> (top 5% of submissions), introducing a framework developed from Cézanne's painting practice to critique multimodal AI evaluation.</li>
-
-                                <li><strong>20 April 2026</strong> My first PhD student, <strong>Ahatsham Hayat</strong>, successfully defended his dissertation. He has accepted a postdoctoral position with the <a href="https://datascience.harvard.edu/" target="_blank">Harvard Data Science Initiative</a> at Harvard Medical School. Congratulations, Ahatsham!</li>
-                                
-                                <!-- <li><strong>20 April 2026</strong> My first PhD student, <strong>Ahatsham Hayat</strong>, successfully defended his dissertation, <a href="PhD-Dissertation-2026-Ahatsham.pdf" target="_blank"><i>A Multimodal Approach for Building Generalizable and Reliable Models of Longitudinal Experiential Data</i></a>. He has accepted a postdoctoral position with the <a href="https://datascience.harvard.edu/" target="_blank">Harvard Data Science Initiative</a> at Harvard Medical School. Congratulations, Ahatsham!</li>-->
-
-                                <li><strong>6 March 2026</strong> Received two awards at the conclusion of the College of Engineering's <i>Murder in the Makerspace</i> faculty workshop series on community-engaged research: <strong>1st Place, Outreach and Engagement Pitch</strong> and <strong>People's Choice Award, Outreach and Engagement Pitch</strong>.</li>
-
-                                <li><strong>2 March 2026</strong> Presented an invited talk titled <i>What AI Gets Wrong About Human Experience and Why It Matters for Early Intervention</i> at <a href="https://www.unmc.edu/chri/news/aiseminarseries.html" target="_blank">the UNMC Child Health Research Institute AI Seminar Series</a>.</li>
-
-                                <li><strong>8 February 2026</strong> Our paper <i>Human-Guided Generative AI for Proactive STEM Student Support</i> has been accepted at the <a href="https://www.asee.org/events/Conferences-and-Meetings/2026-Annual-Conference-Exposition" target="_blank">2026 ASEE Annual Conference</a>.</li>
-
-                                <li><strong>6 February 2026</strong> Received the People's Choice Award for Best Program Pitch at the College of Engineering's <i>Murder in the Makerspace</i> faculty workshop series on community-engaged research.</li>
-
-                                <li><strong>3 January 2026</strong> Our paper <i>From Numbers to Narratives: Efficient Language Model-Based Detection for Safety-Critical Minority Classes</i> has been accepted at the <a href="https://2026.eacl.org/" target="_blank">19th Conference of the European Chapter of the Association for Computational Linguistics (EACL)</a>.</li>
-
-                                <li><strong>15 October 2025</strong> My paper <a href="https://dl.acm.org/doi/10.1145/3716553.3750735" target="_blank"><i>MUSE: A Multimodal, Generative, and Symbolic Framework for Human Experience Modeling</i></a> received the Best Paper (Runner-up) Award in the Blue Sky track at the <a href="https://icmi.acm.org/2025/" target="_blank">27th International Conference on Multimodal Interaction (ICMI 2025)</a>, held in Canberra, Australia.</li>
-
-                                <li><strong>10 September 2025</strong> Our paper <i>Towards Reliable Reasoning in Large Vision-Language Models</i> has been accepted at the <a href="https://www.icmla-conference.org/icmla25/" target="_blank">24th International Conference on Machine Learning and Applications (ICMLA 2025)</a>.</li>
-
-                                <li><strong>08 August 2025</strong> Our paper <i>ConText-LE: Cross-Distribution Generalization for Longitudinal Experiential Data via Narrative-Based LLM Representations</i> has been accepted at the <a href="https://2025.emnlp.org/" target="_blank">2025 Conference on Empirical Methods in Natural Language Processing (EMNLP 2025)</a>.</li>
-
-                                <li><strong>31 July &ndash; 1 August 2025</strong> Presented our paper at the <a href="https://conll.org/" target="_blank">29th Conference on Computational Natural Language Learning (CoNLL 2025)</a>, part of the <a href="https://2025.aclweb.org/" target="_blank">63rd Annual Meeting of the Association for Computational Linguistics (ACL)</a>, Vienna, Austria.</li>
-
-                                <li><strong>7 July 2025</strong> My paper <i>MUSE: A Multimodal, Generative, and Symbolic Framework for Human Experience Modeling</i> has been selected for a <strong>Blue Sky Award</strong> at the <a href="https://icmi.acm.org/2025/" target="_blank">27th International Conference on Multimodal Interaction (ICMI 2025)</a>, a competitive track for visionary research sponsored by the Computing Community Consortium.</li>
-
-                                <li><strong>25 June 2025</strong> Presented an invited talk on our research advancing Multimodal AI Systems for social good at <a href="https://nlp4social.github.io/NSG/speakers.html" target="_blank">the 3rd Symposium on NLP for Social Good 2025</a>.</li>
-
-                                <li><strong>28&ndash;29 May 2025</strong> Organized and delivered key presentations at a <a href="https://newsroom.unl.edu/announce/coeupdates/18842/101692" target="_blank">two-day AI workshop, "Engineering AI 3.0: From Pattern Matching to Intelligent Reasoning,"</a> for the College of Engineering faculty at the University of Nebraska-Lincoln.</li>
-
-                                <li><strong>25 May 2025</strong> Our paper on <i>Modeling behavioral engagement from qualitative longitudinal data via a three-tier LLM framework</i> has been accepted for presentation at the <a href="https://conll.org/" target="_blank">29th Conference on Computational Natural Language Learning (CoNLL 2025)</a>.</li>
-
-                                <li><strong>07 May 2025</strong> Congratulations, Hunter Tridle, on receiving the 2025&ndash;2026 UCARE (Undergraduate Creative Activities and Research Experience) award!</li>
-
-                                <li><strong>01 April 2025</strong> Our paper on <i>Unlocking Optimal ORM Database Designs: Accelerated Tradeoff Analysis with Transformers</i> has been accepted for presentation at the <a href="https://conf.researchr.org/home/fse-2025" target="_blank">2025 ACM International Conference on the Foundations of Software Engineering (FSE)</a>.</li>
-
-                                <li><strong>17 Apr 2024</strong> Congratulations, Ahatsham, on being awarded the Dean's Fellowship for the 2025&ndash;2026 academic year!</li>
-
-                                <li><strong>07 Mar 2025</strong> Presented an <a href="https://www.instagram.com/nebraskabiz/p/DHEbDVgBn0m/?img_index=5" target="_blank">invited talk</a> titled "<a href="https://business.unl.edu/promo/emerging-tech/" target="_blank">The AI Alignment Problem &mdash; Technical Challenges and Society Implications</a>" at UNL College of Business' Emerging Technology Conference.</li>
-
-                                <li><strong>07 Mar 2025</strong> Our paper on utilizing large language models for forecasting student engagement in STEM education has been accepted at the 2025 ASEE Annual Conference.</li>
-
-                                <li><strong>27 February 2025</strong> My <a href="https://www.nebraskanewsservice.net/ai-sparks-debate-over-educational-ethics-on-unl-campus/video_2a7b8e14-f585-11ef-b14a-370900fc0766.html" target="_blank">interview on AI in education and ethics</a> aired on The Nebraska News Service, a UNL College of Journalism initiative.</li>
-
-                                <li><strong>02 February 2025</strong> Our paper on <i>A Meta-Thinking Approach to Mitigating Linguistic Sycophancy in Vision-Language Models</i> has been accepted for presentation at the <a href="https://pakdd2025.org/" target="_blank">29th Pacific-Asia Conference on Knowledge Discovery and Data Mining (PAKDD)</a>.</li>
-
-                                <li><strong>29 Nov 2024</strong> Our paper on <i>A Context-Aware Approach for Enhancing Data Imputation with Pre-trained Language Models</i> has been accepted for presentation at <a href="https://aclanthology.org/2025.coling-main.380/" target="_blank">the 31st International Conference on Computational Linguistics (COLING 2025)</a>.</li>
-
-                                <li><strong>17 Oct 2024</strong> Presented an invited talk titled <a href="https://newsroom.unl.edu/announce/dber/17980/97522" target="_blank">"The Future is Now &ndash; Transforming STEM Education by Leveraging Generative AI to Model Longitudinal Experiential Data"</a> at UNL's Discipline-Based Education Research seminar.</li>
-
-                                <li><strong>09 Sep 2024</strong> Our paper on <i>Leveraging Language Models for Analyzing Experiential Time-Series Data in Education</i> has been accepted at <a href="https://www.icmla-conference.org/icmla24/index.php" target="_blank">the 2024 International Conference on Machine Learning and Applications (ICMLA)</a>.</li>
-
-                                <li><strong>23 Aug 2024</strong> Selected by UNL Chancellor to join a new AI Task Force convened by President Dr. Jeffrey P. Gold. This task force, including experts from all four University of Nebraska campuses, will focus on advancing generative AI and fostering inter-campus collaboration.</li>
-
-                                <li><strong>31 Jul 2024</strong> Awarded NSF supplemental funding to develop a generative AI tool, using NLP and LLMs to improve the generation of theory-based feedback.</li>
-                                <li><strong>23-26 Jun 2024</strong> Presented our paper on <a href="https://nemo.asee.org/public/conferences/344/papers/42205/view" target="_blank">enhancing zero-shot learning capabilities of Large Language Models</a> at the 2024 ASEE (American Society for Engineering Education) Annual Conference in Portland, Oregon</li>
-                                <li><strong>20 Jun 2024</strong> Delivered a tutorial titled "How Can AI Innovations Drive Effective Healthcare Applications?" at <a href="/heartsounds-ai-workshop/" target="_blank">the Heartland Workshop on Heart Sounds and AI</a>, hosted by the University of Nebraska Medical Center</li>
-                                <li><strong>05 May 2024</strong> Congratulations, Helen Martinez, on receiving the 2024-2025 UCARE (Undergraduate Creative Activities and Research Experience) award!</li>
-                                <li><strong>17 Apr 2024</strong> Congratulations, Ahatsham, on being awarded the College of Engineering Milton E. Mohr Fellowship for the academic year 2024-25!</li>
-                                <li><strong>17 Apr 2024</strong> Presented a keynote speech titled <a href="https://www.youtube.com/watch?v=4YT49S5ozzk" target="_blank">"The Future is Behind Us: Close Encounters of the First Kind with Artificial Intelligence"</a> at <a href="https://nebraskadataconference2024.sched.com/" target="_blank">the Nebraska Data Conference</a> hosted by the Nebraska Department of Education</li>
-                                <li><strong>15 Apr 2024</strong> Our paper on <i>Enhancing Transfer Learning for Early Forecasting of Academic Performance by Contextualizing Language Models</i> has been accepted for presentation at <a href="https://sig-edu.org/bea/2024#accepted-papers" target="_blank">the 19th NAACL (North American Chapter of the Association for Computational Linguistics) Workshop on Innovative Use of NLP for Building Educational Applications</a></li>
-                                <li><strong>Apr 2024</strong> Participated in an NSF panel focused on Natural Language Processing</li>
-                                <li><strong>26 Mar 2024</strong> Participated as a speaker in UNL Office of Research and Innovation's Faculty Connector Program <a href="https://events.unl.edu/eas/2024/03/26/177579/" target="_blank">Panel Discussion on the use of AI in research and creative endeavors</a></li>
-                                <li><strong>22 Mar 2024</strong> Gave a talk on "Navigating the Rapidly Evolving Terrain of AI Research" at the Advisory Board Meeting of the Department of Electrical and Computer Engineering at UNL</li>
-                                <li><strong>13 Mar 2024</strong> Our research on AI-based intervention systems is spotlighted in <a href="https://www.the74million.org/article/ai-support-can-prevent-college-students-from-failing-stem-classes-study-shows/" target="_blank">The 74</a></li>
-                                <li><strong>10 Mar 2024</strong> Our paper on enhancing zero-shot learning capabilities of Large Language Models has been accepted at the 2024 ASEE (American Society for Engineering Education) Annual Conference</li>
-                                <li><strong>22 Feb 2024</strong> Gave a talk on <a href="/downloads/files/ECE Graduate Seminar-2024-Fall.pdf" target="_blank">"Can Language Models Serve as Interfaces in the Design of Intelligent Systems?"</a> at UNL's Department of Electrical and Computer Engineering's Graduate student seminar</li>
-                                <li><strong>15 Dec 2023</strong> My <a href="https://www.nebraskanewsservice.net/multimedia/podcasts/ai-a-podcast-about-the-modern-use-of-artificial-intelligence/article_a1440dc1-b76b-5930-9009-567c8dd47374.html" target="_blank">interview on the use of Artificial Intelligence in academia</a> was featured on Nebraska News Service's AI Podcast at UNL’s College of Journalism and Mass Communications’ Experience Lab</li>
-                                <li><strong>10-16 Dec 2023</strong> Attended the <a href="https://neurips.cc/" target="_blank">2023 Conference on Neural Information Processing Systems (NeurIPS)</a> to present our paper at the <a href="https://gaied.org/neurips2023/#:~:text=the%20latest%20content.-,Overview,generative%20AI%20for%20enhancing%20education." target="_blank">Generative AI for Education (GAIED) Workshop</a></li>
-                                <li><strong>15 Nov 2023</strong> Joined a <a href="https://research.unl.edu/blog/panelists-offer-tips-advice-on-grand-challenges-projects/" target="_blank">panel discussion at UNL as a speaker</a> to suggest strategies to Nebraska researchers for developing a winning Grand Challenges proposal</li>
-                                <li><strong>13 Nov 2023</strong> A story on the impact of our AI research is published in <a href="https://news.unl.edu/newsrooms/today/article/experiment-finds-ai-based-intervention-helps-undergrads-pass-stem-course/" target="_blank">the UNL Nebraska Today's "Pocket Science" series</a></li>
-                                <li><strong>09 Nov 2023</strong> Gave a talk on "Towards a Human-First AI: My Journey with Hal 2.0" at <a href="https://research.unl.edu/blog/tan-wins-faculty-slam-clinches-cojmcs-three-peat/" target="_blank">the Faculty Research and Creativity Slam in UNL’s annual Nebraska Research Days</a></li>
-                                <li><strong>08 Nov 2023</strong> Gave a talk on <a href="/downloads/files/2023-MME Seminar-Hasan.pdf" target="_blank">"Decoding Language Models: Unveiling Challenges in Building Intelligent Applications"</a> at UNL's Department of Mechanical and Materials Engineering Pierson Graduate seminar</li>
-                                <li><strong>19 Oct 2023</strong> Selected to give a talk on my research on Generative AI and Language Models at <a href="https://newsroom.unl.edu/announce/coeupdates/16497/91222" target="_blank">UNL’s annual Nebraska Research Days</a>. A link to the <a href="https://www.youtube.com/watch?embeds_referring_euri=https%3A%2F%2Fresearch.unl.edu%2F&embeds_referring_origin=https%3A%2F%2Fresearch.unl.edu&source_ve_path=MzY4NDIsMTY0OTksMjg2NjQsMTY0NTAz&feature=emb_share&v=HSA9uXhPXc0" target="_blank">teaser video</a></li>
-                                <li><strong>18 Oct 2023</strong> Our paper titled "The Power of Personalization and Contextualization: Early Student Performance Forecasting with Language Models" is accepted at the <a href="https://gaied.org/neurips2023/#:~:text=the%20latest%20content.-,Overview,generative%20AI%20for%20enhancing%20education." target="_blank">NeurIPS'23 Workshop on Generative AI for Education (GAIED)</a></li>
-                                <li><strong>15 Sep 2023</strong> Gave an invited talk on Generative AI and Large Language Models at <a href="https://www.bairdholm.com/events/baird-holms-2023-technology-and-data-protection-forum/" target="_blank">Baird Holm’s 2023 Technology and Data Protection Forum</a></li>
-                                <li><strong>28 Aug 2023</strong> We received the <a href="https://research.unl.edu/grandchallenges/2023-planning-grant-teams/" target="_blank">2023 UNL Grand Challenges Planning Grant Award</a> for our research on Participatory Artificial Intelligence for behavior change to improve climate resilience and food security via a tribal non-tribal community partnership</li>
-                                <li><strong>09 Aug 2023</strong> Gave a presentation on "ChatGPT and Limits of AI" to the Lincoln Public Schools (LPS) science teachers at the UNL-LPS STEM Connector event</li>
-                                <li><strong>Aug 2023</strong> Chinh Hoang joined my lab as a Ph.D. student. Welcome!</li>
-                                <li><strong>Aug 2023</strong> Congratulations to Nathan Roberts and Sharif Akil for obtaining the 2023-2024 UCARE (Undergraduate Creative Activities and Research Experience) award!</li>
-                                <li><strong>19 Jul 2023</strong> Our article on AI-based intervention is published in PLoS One</li>
-                                <li><strong>13 Jul 2023</strong> Gave an invited talk on "Modern AI, its discontents, and how I am using it for social good" at LES (Lincoln Electric System)'s PluggedIn event which is targeted for a future leadership development group</li>
-                                <li><strong>06 Jul 2023</strong> Received the Research Development Fellows Program (RDFP) Award</li>
-                                <li><strong>25-28 Jun 2023</strong> Presented our paper on the Trajectory-Clustering Framework for Assessing AI-Based Adaptive Interventions at the 2023 ASEE (American Society for Engineering Education) Annual Conference in Baltimore, Maryland</li>
-                                <li><strong>09 Jun 2023</strong> Congratulations Ahatsham for obtaining the <a href="https://hcc.unl.edu/david-swanson-memorial-osg-travel-award" target="_blank">David Swanson Memorial Open Science Grid (OSG) Travel Award</a>!</li>
-                                <li><strong>30 May 2023</strong> Congratulations to Keyik Annagulyyeva and Yusup Orazov for obtaining the UCARE (Undergraduate Creative Activities and Research Experience) award! Welcome to the team</li>
-                                <li><strong>23 May 2023</strong> Received the Faculty Affairs award for the External Mentoring Program</li>
-                                <li><strong>19 May 2023</strong> My undergraduate research assistant Nathan Roberts received the <a href="https://news.unl.edu/newsrooms/today/article/undergraduate-and-graduate-research-days-winners-announced/" target="_blank">Undergraduate Honors Award for the most original research</a> in the 2023 Student Research Days Poster Sessions and Creative Exhibitions. Congratulations, Nathan!</li>
-                                <li><strong>03 Apr 2023</strong> Our paper on AI-based adaptive interventions has been accepted at the 2023 ASEE (American Society for Engineering Education) Annual Conference</li>
-                                <li><strong>28 Mar 2023</strong> My undergraduate research assistant Nathan Roberts (sponsored by UCARE) presented <a href="/downloads/files/Nathan-2023 Spring Student Research Days.pdf" target="_blank">a poster</a> on his research on the generalizability of deep learning vision models during the UNL 2023 Spring Student Research Days. Well done, Nathan!</li>
-                                <li><strong>24 Mar 2023</strong> Received the <a href="/downloads/events/FacultyStaffAwards/2023-Engineering-EmployeeAwardRecipients.pdf" target="_blank">2023 College of Engineering Holling Family Distinguished Teaching Award for Excellence in Inclusive Teaching</a></li>
-                                <li><strong>26 Feb 2023</strong> My interview on <a href="https://www.youtube.com/watch?v=-67Ni3CMZEA&t=4s" target="_blank">Artificial Intelligence and Ethics</a> was hosted on a UNL podcast</li>
-                                <li><strong>Jan 2023</strong> Ahatsham joined my lab as a Ph.D. student. Welcome!</li>
-                                <li><strong>02 Sep 2022</strong> Received a grant from the <a href="https://mailchi.mp/unl/november2022_ngtc_newsletter-13884473?e=[UNIQID]" target="_blank">Nebraska Governance and Technology Center (NGTC)</a> at the UNL for preliminary research on building an AI to combat misinformation in social media</li>
-                                <li><strong>11-15 Dec 2022</strong> Presented our paper on self-supervised learning (SSL) at the <a href="https://www.icmla-conference.org/icmla22/" target="_blank">21st IEEE International Conference in Machine Learning and Applications (ICMLA)</a> in Nassau, Bahamas</li>
-                                <li><strong>19 Oct 2022</strong> Received the UNL College of Engineering (COE) 2021-2022 Research Excellence Award</li>
-                                <li><strong>03 Oct 2022</strong> Selected as the <a href="https://research.unl.edu/blog/ored-selects-2022-23-research-development-fellows-program-cohort/" target="_blank">2022-2023 Research Development Fellows Program (RDFP) fellow</a> at UNL</li>
-                                <li><strong>Sep 2022</strong> Served as an NSF panelist</li>
-                                <li><strong>07 Sep 2022</strong> Congratulations Nathan Roberts for obtaining the UCARE (Undergraduate Creative Activities and Research Experience) award! Welcome to the team</li>
-                                <li><strong>02 Sep 2022</strong> Our paper titled "Self-Supervised Learning in the Twilight of Noisy Real-World Datasets" has been accepted at the <a href="https://www.icmla-conference.org/icmla22/" target="_blank">21st IEEE International Conference on Machine Learning and Applications (ICMLA)</a></li>
-                                <li><strong>02 Sep 2022</strong> Received <a href="https://rdar.unl.edu/voucher-awardees" target="_blank">a grant from UNL's Longitudinal Networks Core (LNC)</a> for preliminary research on the AI-based psychological intervention system</li>
-                                <li><strong>05 Aug 2022</strong> My student Thomas Walton (Summer 2022 UCARE) presented <a href="/downloads/files/Poster-Tom.pdf" target="_blank">a poster</a> on his research on the neural network during the UNL COE Summer Undergraduate Research Fair (SURF). Well done, Tom!</li>
-                                <li><strong>25 Jul 2022</strong> Story of our NSF-sponsored research on AI for behavioral intervention is published in the <a href="https://news.unl.edu/newsrooms/today/article/husker-researchers-developing-ai-based-app-to-boost-stem-grades/" target="_blank">Nebraska Today</a></li>
-                                <li><strong>21 Jun 2022</strong> Received the UNL Collaboration Initiative Grant. Role: Co-PI. Project: An Innovative AI-Augmented Real-Time Remote Access Engineering Lab Using Robotics and Computer Vision</li>
-                                <li><strong>07 Jun 2022</strong> Received the UNL Collaboration Initiative Grant. Role: Co-PI. Project: Artificial intelligence-based condition monitoring and fault detection for power system equipment</li>
-                                <li><strong>01-03 Jun 2022</strong> Attended the <a href="https://www.aaas-iuse.org/" target="_blank">NSF AAAS-Improving Undergraduate STEM Education (IUSE) Initiative summit</a> in Washington DC</li>
-                                <li><strong>12 May 2022</strong> Session chair at the <a href="https://aamas2022-conference.auckland.ac.nz/program/program-overview/" target="_blank">2022 International Conference on Autonomous Agents and Multiagent Systems (AAMAS)</a></li>
-                                <li><strong>23 Mar 2022</strong> Congratulations Thomas Walton for obtaining the Summer 2022 UCARE award!</li>
-                                <li><strong>13 Feb 2022</strong> Article accepted in the <a href="https://doi.org/10.1080/15472450.2022.2074791" target="_blank">Journal of Intelligent Transportation Systems: Technology, Planning, and Operations</a></li>
-                                <li><strong>17 Jan 2022</strong> Submitted 3 grant applications for AI-based projects to <a href="https://nebraska.edu/-/media/projects/unca/docs/collaboration-initiative/collaboration-initiative-2021-2022-rfa.pdf?la=en" target="_blank">the UNL Collaboration Initiative</a></li>
-                                <li><strong>17 Dec 2021</strong> Received a grant from the <a href="https://nsf.gov/awardsearch/showAward?AWD_ID=2142558&HistoricalAwards=false" target="_blank">National Science Foundation (NSF) for designing an AI-based psychological just-in-time intervention system to improve STEM performance</a></li>
-                                <li><strong>15 Dec 2021</strong> Presented our paper at the <a href="https://www.wi-iat.com/wi-iat2021/pdf/WI-IAT-21-Tech-Program.pdf" target="_blank">20th IEEE/WIC/ACM International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT 2021)</a></li>
-                                <li><strong>01 Dec 2021</strong> Congratulations to Rojina Deuja for successfully defending her M.S. thesis on <em>Semantically Meaningful Sentence Embeddings</em></li>
-                                <li><strong>08 Nov 2021</strong> Presented our paper at the <a href="https://aclanthology.org/2021.emnlp-main.485/" target="_blank">2021 Conference on Empirical Methods in Natural Language Processing (EMNLP 2021)</a></li>
-                                <li><strong>04 Nov 2021</strong> Joined a panel discussion on <i>Racial Bias in Artificial Intelligence Models</i> as part of the Cooper Community Conversation at the UNL</li>
-                                <li><strong>21 Oct 2021</strong> Paper accepted at the 20th IEEE/WIC/ACM International Joint Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT 2021)</li>
-                                <li><strong>24 Sep 2021</strong> Talk given at the <a href="https://www.leadershiplincoln.org/" target="_blank">Youth Leadership Lincoln seminar "Arts and Media"</a> on <i>My Students, Online Misinformation, and AI</i></li>
-                                <li><strong>26 Aug 2021</strong> Paper accepted at the 2021 Conference on Empirical Methods in Natural Language Processing (EMNLP 2021)</li>
-                                <li><strong>28 Jul 2021</strong> Article published in <a href="https://doi.org/10.1016/j.mlwa.2021.100124" target="_blank">the Journal of Machine Learning With Applications</a></li>
-                                <li><strong>13 May 2021</strong> Received the UNL <a href="https://newsroom.unl.edu/announce/cse/12943/74982" target="_blank">CSE Department Students Choice Award for Outstanding Teaching of Graduate-Level Courses</a></li>
-                                <li><strong>22 Apr 2021</strong> Congratulations to Atharva Tendle for successfully defending his M.S. thesis on <em>"The Revolution Will Not be Supervised": An Investigation of the Efficacy and Reasoning Process of Self-Supervised Representations</em></li>
-                                <li><strong>13 Apr 2021</strong> Congratulations to Yuanzhi Chen for successfully defending his M.S. thesis on <em>Towards a Machine Learning-based Generalizable Framework for Detecting COVID-19 Misinformation on Social Media</em></li>
-                                <li><strong>06 Apr 2021</strong> Received a grant from the <a href="https://news.unl.edu/newsrooms/today/article/nebraska-governance-and-technology-center-announces-new-supplemental/" target="_blank">Nebraska Governance and Technology Center (NGTC)</a> at the UNL for developing a Deep Learning framework to identify health-related misinformation from online social media</li>
-                                <li><strong>13 Nov 2020</strong> Talk given at the <a href="https://www.infotec.org/" target="_blank">INFOTEC Conference by AIM Institute</a> on <i>Challenges of AI to Detect Misinformation</i></li>
-                                <li><strong>Oct 2019</strong> Paper accepted at the <a href="https://ieeexplore.ieee.org/document/9071130" target="_blank">2019 International Conference on Computational Science and Computational Intelligence (CSCI 2019)</a></li>
-                                <li><strong>Aug 2019</strong> Our paper is presented by Mohamed Aly (undergraduate research assistant) at the <a href="https://csce.ucmss.com/cr/books/2019/LFS/CSREA2019/FEC7082.pdf" target="_blank">15th International Conference on Frontiers in Education: Computer Science and Computer Engineering (FECS 2019), Las Vegas, USA</a></li>
-                                <li><strong>May 2019</strong> Presented our paper at the <a href="https://www.ifaamas.org/Proceedings/aamas2019/pdfs/p1533.pdf" target="_blank">18th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2019), Montreal, Canada</a></li>
-                                <li><strong>May 2019</strong> Poster presented at the <a href="https://www.ifaamas.org/Proceedings/aamas2019/pdfs/p2009.pdf" target="_blank">18th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2019), Montreal, Canada</a></li>
-                                <li><strong>Mar 2019</strong> Article published in the <a href="https://doi.org/10.1007/s10458-018-9397-9" target="_blank">Journal of Autonomous Agents and Multiagent Systems</a></li>
-                                <li><strong>24 Oct 2018</strong> Talk given on <a href="https://newsroom.unl.edu/announce/nextatnebraska/8666/49995" target="_blank">"Technology & Democratic Engagement" at the Broader Considerations of Technology Series Public Lecture organized by UNL CSE Ambassadors</a></li>
-                                <li><strong>04 Apr 2018</strong> Talk given on <a href="https://newsroom.unl.edu/announce/cse/7893/45196" target="_blank">"AI & Employment" at the Broader Considerations of Technology Series Public Lecture organized by UNL CSE Ambassadors</a></li>
-                                <li><strong>May 2017</strong> Received the UNL <a href="https://computing.unl.edu/2017-cse-awards-winners-announced-0" target="_blank">CSE Department Students Choice Award for Outstanding Teaching of Undergraduate-Level Courses</a></li>
-                                <li><strong>Aug 2016</strong> Paper accepted at the <a href="https://ieeexplore.ieee.org/document/7795856" target="_blank">19th International IEEE Conference on Intelligent Transportation Systems (ITSC 2016)</a></li>
-                                <li><strong>Dec 2015</strong> Presented our paper at the <a href="https://ieeexplore.ieee.org/document/7397345" target="_blank">2015 IEEE/WIC/ACM International Conference on Intelligent Agent Technology (IAT-2015)</a></li>
-                                <li><strong>May 2015</strong> Received the UNL <a href="https://newsroom.unl.edu/announce/cse/4375/24583" target="_blank">CSE Department Students Choice Award for Outstanding Teaching of Undergraduate-Level Courses</a></li>
-                                <li><strong>Feb 2015</strong> Received the <a href="https://www.unl.edu/english/faculty-staff-honored-contributions-students" target="_blank">UNL Parents Association Award (Certificate of Recognition for Contributions to Students)</a></li>
-                                <li><strong>Jan 2015</strong> Presented our paper at the <a href="https://dl.acm.org/doi/10.5555/2886521.2886608" target="_blank">29th AAAI Conference on Artificial Intelligence, Austin, Texas</a></li>
-                                <li><strong>Aug 2014</strong> Joined the UNL as <a href="https://newsroom.unl.edu/announce/cse/3606/19923" target="_blank">an Assistant Professor of Practice in the Department of Computer Science and Engineering (CSE)</a></li>
-                            
-                            
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer>
-        <div>&copy; M. R. Hasan 2026</div>
-    </footer>
+    <p class="fine">&copy; 2026 M. R. Hasan</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
+  if(!b||!n)return;
+  b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+})();
+</script>
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.nw-f')),items=[].slice.call(document.querySelectorAll('.nw-i')),yrs=[].slice.call(document.querySelectorAll('.nw-yr')),out=document.getElementById('nw-count');
+  function apply(k){
+    var n=0;
+    items.forEach(function(li){var show=k==='all'||(k==='hl'?li.getAttribute('data-hl')==='1':li.getAttribute('data-c')===k);li.hidden=!show;if(show)n++;});
+    yrs.forEach(function(y){y.hidden=!y.querySelector('.nw-i:not([hidden])');});
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-k')===k?'true':'false');});
+    out.textContent=n+' shown';
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-k'));});});
+  [].slice.call(document.querySelectorAll('.aw-jump a')).forEach(function(a){a.addEventListener('click',function(){apply('all');});});
+})();
+</script>
 </body>
 </html>

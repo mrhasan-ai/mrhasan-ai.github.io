@@ -1,689 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Invited Talks | M. R. Hasan</title>
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        *, *:before, *:after { box-sizing: inherit; }
-        body {
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            background-color: #FFFFFF;
-            color: #333;
-            line-height: 1.6;
-            box-sizing: border-box;
-        }
-
-        /* ── Navbar (matches index.html exactly) ── */
-        .navbar {
-            background: #f5f5f5;
-            padding: 10px 20px;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            border-bottom: 1px solid #e0e0e0;
-            display: flex;
-            justify-content: center;
-        }
-        .navbar .navbar-content {
-            display: flex;
-            align-items: center;
-            max-width: 1200px;
-            width: 100%;
-        }
-        .navbar .logo { margin-right: 20px; }
-        .navbar .logo img { width: 150px; height: auto; }
-        .navbar .nav-menu { display: flex; align-items: center; flex-grow: 1; }
-        .navbar .nav-menu a {
-            color: #333;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: normal;
-            font-size: 1.0em;
-        }
-        .navbar .nav-menu a:hover,
-        .navbar .nav-menu a.active { color: #3498db; transition: 0.3s; }
-        .navbar .navbar-toggle {
-            display: none;
-            background: #ecf0f1;
-            border: none;
-            padding: 5px 10px;
-            color: #2c3e50;
-            font-size: 1.2em;
-            margin-left: 20px;
-        }
-
-        /* ── Layout ── */
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 100px 20px 60px;
-        }
-
-        /* ── Page header ── */
-        .page-header {
-            text-align: center;
-            margin-bottom: 50px;
-            padding-bottom: 30px;
-            border-bottom: 2px solid #e8e8e8;
-        }
-        .page-header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.6em;
-            color: #2c3e50;
-            margin: 0 0 8px 0;
-            font-weight: 700;
-        }
-        .page-header .subtitle {
-            font-size: 1.05em;
-            color: #777;
-            font-weight: 300;
-            letter-spacing: 0.5px;
-        }
-        .talk-count-badge {
-            display: inline-block;
-            background: #2c3e50;
-            color: #fff;
-            font-size: 0.78em;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            padding: 5px 16px;
-            border-radius: 20px;
-            margin-top: 14px;
-        }
-
-        /* ── Filter bar ── */
-        .filter-bar {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 36px;
-            align-items: center;
-        }
-        .filter-bar span {
-            font-size: 0.85em;
-            color: #888;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-right: 4px;
-        }
-        .filter-btn {
-            border: 1px solid #d0d0d0;
-            background: #fff;
-            color: #555;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.85em;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-family: 'Source Sans 3', sans-serif;
-        }
-        .filter-btn:hover,
-        .filter-btn.active {
-            background: #2c3e50;
-            color: #fff;
-            border-color: #2c3e50;
-        }
-
-        /* ── Year group ── */
-        .year-group { margin-bottom: 40px; }
-        .year-label {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.55em;
-            font-weight: 700;
-            color: #2c3e50;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #3498db;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: baseline;
-            gap: 12px;
-        }
-        .year-label .year-count {
-            font-family: 'Source Sans 3', sans-serif;
-            font-size: 0.5em;
-            font-weight: 400;
-            color: #3498db;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-        }
-
-        /* ── Talk card ── */
-        .talk-card {
-            display: flex;
-            gap: 20px;
-            padding: 20px 0;
-            border-bottom: 1px solid #f0f0f0;
-            transition: background 0.2s;
-        }
-        .talk-card:hover { background: #fafcff; }
-        .talk-card:last-child { border-bottom: none; }
-
-        .talk-meta {
-            flex-shrink: 0;
-            width: 90px;
-            text-align: right;
-        }
-        .talk-date {
-            font-size: 0.78em;
-            color: #999;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            line-height: 1.4;
-        }
-
-        .talk-type-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            margin-top: 6px;
-        }
-        .dot-keynote   { background: #e74c3c; }
-        .dot-invited   { background: #3498db; }
-        .dot-workshop  { background: #27ae60; }
-        .dot-panel     { background: #f39c12; }
-
-        .talk-body { flex: 1; }
-        .talk-title {
-            font-size: 1.02em;
-            font-weight: 600;
-            color: #2c3e50;
-            margin: 0 0 5px 0;
-            line-height: 1.4;
-        }
-        .talk-title a { color: inherit; text-decoration: none; }
-        .talk-title a:hover { color: #3498db; text-decoration: underline; }
-        .talk-venue {
-            font-size: 0.88em;
-            color: #666;
-            margin: 0;
-            line-height: 1.4;
-        }
-        .talk-venue a { color: #3498db; text-decoration: none; }
-        .talk-venue a:hover { text-decoration: underline; }
-
-        .talk-tag {
-            display: inline-block;
-            font-size: 0.72em;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 2px 9px;
-            border-radius: 3px;
-            margin-top: 7px;
-        }
-        .tag-keynote  { background: #fdecea; color: #c0392b; }
-        .tag-invited  { background: #eaf4fb; color: #2471a3; }
-        .tag-workshop { background: #eafaf1; color: #1e8449; }
-        .tag-panel    { background: #fef9e7; color: #b7770d; }
-
-        /* ── Legend ── */
-        .legend {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-bottom: 28px;
-            font-size: 0.82em;
-            color: #666;
-        }
-        .legend-item { display: flex; align-items: center; gap: 7px; }
-        .legend-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        /* ── Footer ── */
-        footer {
-            text-align: center;
-            padding: 20px 0;
-            font-size: 0.9em;
-            color: #666;
-        }
-
-        /* ── Responsive ── */
-        @media (max-width: 768px) {
-            .navbar .logo { display: none; }
-            .navbar .navbar-content { justify-content: flex-start; }
-            .navbar .nav-menu {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 50px;
-                left: 0;
-                width: 100%;
-                background: #f5f5f5;
-                padding: 10px 0;
-            }
-            .navbar .nav-menu.active { display: flex; }
-            .navbar .navbar-toggle { display: block; }
-            .talk-card { flex-wrap: wrap; }
-            .talk-meta { width: 100%; text-align: left; display: flex; gap: 10px; align-items: center; }
-            .talk-type-dot { margin-top: 0; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talks | M. R. Hasan</title>
+<meta name="description" content="Keynotes, lectures, workshops, panels, and author events on AI by M. R. Hasan, University of Nebraska–Lincoln.">
+<link rel="canonical" href="https://mrhasan-ai.github.io/talks.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="M. R. Hasan">
+<meta property="og:title" content="Talks | M. R. Hasan">
+<meta property="og:description" content="Keynotes, lectures, workshops, panels, and author events on AI by M. R. Hasan, University of Nebraska–Lincoln.">
+<meta property="og:url" content="https://mrhasan-ai.github.io/talks.html">
+<meta property="og:image" content="https://mrhasan-ai.github.io/assets/images/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Talks | M. R. Hasan">
+<meta name="twitter:description" content="Keynotes, lectures, workshops, panels, and author events on AI by M. R. Hasan, University of Nebraska–Lincoln.">
+<meta name="twitter:image" content="https://mrhasan-ai.github.io/assets/images/share-card.jpg">
+<meta name="theme-color" content="#F5B700">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69TBRJN82M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-69TBRJN82M');
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://mrhasan-ai.github.io/#person",
+   "name": "M. R. Hasan",
+   "alternateName": "Mohammad Rashedul Hasan",
+   "jobTitle": "Assistant Professor of Electrical and Computer Engineering",
+   "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Nebraska–Lincoln"
+   },
+   "url": "https://mrhasan-ai.github.io/",
+   "image": "https://mrhasan-ai.github.io/assets/images/Hasan-HAL-portrait.jpg",
+   "email": "mailto:hasan@unl.edu",
+   "sameAs": [
+    "https://github.com/mrhasan-ai"
+   ],
+   "knowsAbout": [
+    "Artificial intelligence",
+    "Vision-language models",
+    "Human-centered AI",
+    "Multimodal interaction"
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>M. R. Hasan</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="publications.html">Publications</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="people.html">People</a></li><li><a href="talks.html" aria-current="page">Talks</a></li><li><a href="book.html">Book</a></li><li><a href="news.html">News</a></li><li><a href="awards.html">Awards</a></li><li><a href="about.html">About &amp; CV</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<section class="tk-head">
+  <div class="wrap">
+    <h1>Talks</h1>
+    <p class="sub">Keynotes, presentations, workshops, panel discussions, and author events on AI.</p>
+    <p class="book-line">Booking and media inquiries: <a href="mailto:hasan@unl.edu?subject=Speaking%20inquiry&amp;body=Event%20name%3A%0AEvent%20date%3A%0AAudience%20and%20size%3A%0AFormat%20and%20length%3A%0ALocation%20or%20online%3A%0A">hasan@unl.edu</a></p>
+  </div>
+</section>
 
-    <!-- Navbar -->
-    <div class="navbar">
-        <div class="navbar-content">
-            <button class="navbar-toggle">☰</button>
-            <div class="logo">
-                <img src="assets/images/UNL-logo.jpg" alt="UNL Logo">
-            </div>
-            <div class="nav-menu">
-                <a href="index.html">Home</a>
-                <a href="teaching.html">Teaching</a>
-                <a href="research.html">Research</a>
-                <a href="publications.html">Publications</a>
-                <a href="people.html">People</a>
-                <a href="news.html">News</a>
-                <a href="talks.html" class="active">Talks</a>
-                <a href="awards.html">Awards</a>
-                <a href="about.html">About Me &amp; CV</a>
-            </div>
-        </div>
+<section class="vid-band" aria-labelledby="vid-title">
+  <div class="wrap vid-grid">
+    <div class="vid-frame">
+      <button class="vid" type="button" id="vid" data-id="4YT49S5ozzk" aria-label="Play the keynote video">
+        <img src="https://i.ytimg.com/vi/4YT49S5ozzk/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/4YT49S5ozzk/hqdefault.jpg'">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+      <noscript><p><a href="https://www.youtube.com/watch?v=4YT49S5ozzk">Watch the keynote on YouTube</a></p></noscript>
     </div>
-
-    <div class="container">
-
-        <!-- Page header -->
-        <div class="page-header">
-            <h1>Invited Talks</h1>
-            <p class="subtitle">Presentations, keynotes, workshops, and panel discussions on AI</p>
-            <div class="talk-count-badge">22 Talks &middot; 2018 &ndash; 2026</div>
-        </div>
-
-        <!-- Legend -->
-        <div class="legend">
-            <div class="legend-item"><div class="legend-dot" style="background:#e74c3c;"></div> Keynote</div>
-            <div class="legend-item"><div class="legend-dot" style="background:#3498db;"></div> Invited Talk</div>
-            <div class="legend-item"><div class="legend-dot" style="background:#27ae60;"></div> Workshop</div>
-            <div class="legend-item"><div class="legend-dot" style="background:#f39c12;"></div> Panel</div>
-        </div>
-
-        <!-- Filter bar -->
-        <div class="filter-bar" id="filterBar">
-            <span>Filter:</span>
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="keynote">Keynote</button>
-            <button class="filter-btn" data-filter="invited">Invited Talk</button>
-            <button class="filter-btn" data-filter="workshop">Workshop</button>
-            <button class="filter-btn" data-filter="panel">Panel</button>
-        </div>
-
-        <!-- ── 2026 ── -->
-        <div class="year-group" data-year="2026">
-            <div class="year-label">2026 <span class="year-count">2 talks</span></div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Mar 2</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">What AI Gets Wrong About Human Experience and Why It Matters for Early Intervention</p>
-                    <p class="talk-venue">
-                        <a href="https://www.linkedin.com/posts/the-chri-ai-seminar-series-invites-experts-share-7431722739259887616-VxCC/" target="_blank">UNMC Child Health Research Institute AI Seminar Series</a>
-                    </p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- ── 2025 ── -->
-        <div class="year-group" data-year="2025">
-            <div class="year-label">2025 <span class="year-count">3 talks</span></div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Jun 25</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">Advancing Multimodal AI Systems for Social Good</p>
-                    <p class="talk-venue">
-                        <a href="https://nlp4social.github.io/NSG/speakers.html" target="_blank">3rd Symposium on NLP for Social Good 2025</a>
-                    </p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-
-            <div class="talk-card" data-type="workshop">
-                <div class="talk-meta">
-                    <div class="talk-date">May 28–29</div>
-                </div>
-                <div class="talk-type-dot dot-workshop" title="Workshop"></div>
-                <div class="talk-body">
-                    <p class="talk-title">Engineering AI 3.0: From Pattern Matching to Intelligent Reasoning</p>
-                    <p class="talk-venue">
-                        <a href="https://newsroom.unl.edu/announce/coeupdates/18842/101692" target="_blank">Two-Day AI Workshop for College of Engineering Faculty, University of Nebraska-Lincoln</a>
-                        <br><em style="font-size:0.9em; color:#888;">Day 1: Vision, Foundation &amp; Realization &nbsp;|&nbsp; Day 2: Hands-On Experience</em>
-                    </p>
-                    <span class="talk-tag tag-workshop">Workshop (Organizer &amp; Speaker)</span>
-                </div>
-            </div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Mar 7</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">The AI Alignment Problem: Technical Challenges and Societal Implications</p>
-                    <p class="talk-venue">
-                        <a href="https://business.unl.edu/promo/emerging-tech/" target="_blank">UNL College of Business Emerging Technology Conference</a>
-                        &nbsp;&mdash;&nbsp;
-                        <a href="https://business.unl.edu/news/sold-out-emerging-tech-conference-features-industry-innovators/" target="_blank">Read coverage</a>
-                    </p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- ── 2024 ── -->
-        <div class="year-group" data-year="2024">
-            <div class="year-label">2024 <span class="year-count">6 talks</span></div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Oct 17</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">The Future is Now: Transforming STEM Education by Leveraging Generative AI to Model Longitudinal Experiential Data</p>
-                    <p class="talk-venue">
-                        <a href="https://newsroom.unl.edu/announce/dber/17980/97522" target="_blank">UNL Discipline-Based Education Research Seminar</a>
-                    </p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Jun 20</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">How Can AI Innovations Drive Effective Healthcare Applications?</p>
-                    <p class="talk-venue">
-                        <a href="https://www.unmc.edu/newsroom/wp-content/uploads/2024/05/HeartSounds052324.pdf" target="_blank">Tutorial at the Heartland Workshop on Heart Sounds and AI, University of Nebraska Medical Center</a>
-                    </p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-
-            <div class="talk-card" data-type="keynote">
-                <div class="talk-meta">
-                    <div class="talk-date">Apr 17</div>
-                </div>
-                <div class="talk-type-dot dot-keynote" title="Keynote"></div>
-                <div class="talk-body">
-                    <p class="talk-title">The Future is Behind Us: Close Encounters of the First Kind with Artificial Intelligence</p>
-                    <p class="talk-venue">
-                        <a href="https://nebraskadataconference2024.sched.com/" target="_blank">Keynote, Nebraska Data Conference &mdash; Nebraska Department of Education</a>
-                    </p>
-                    <span class="talk-tag tag-keynote">Keynote</span>
-                </div>
-            </div>
-
-            <div class="talk-card" data-type="panel">
-                <div class="talk-meta">
-                    <div class="talk-date">Mar 26</div>
-                </div>
-                <div class="talk-type-dot dot-panel" title="Panel"></div>
-                <div class="talk-body">
-                    <p class="talk-title">AI in Research and Creative Endeavors</p>
-                    <p class="talk-venue">
-                        <a href="https://events.unl.edu/eas/2024/03/26/177579/" target="_blank">UNL Office of Research and Economic Development Faculty Connector Program Panel Discussion</a>
-                    </p>
-                    <span class="talk-tag tag-panel">Panel</span>
-                </div>
-            </div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Mar 22</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">Navigating the Rapidly Evolving Terrain of AI Research</p>
-                    <p class="talk-venue">UNL Department of Electrical and Computer Engineering Advisory Board Meeting</p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Feb 22</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">Can Language Models Serve as Interfaces in the Design of Intelligent Systems?</p>
-                    <p class="talk-venue">
-                        <a href="https://engineering.unl.edu/downloads/files/ECE%20Graduate%20Seminar-2024-Fall.pdf" target="_blank">UNL ECE Graduate Student Seminar</a>
-                    </p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- ── 2023 ── -->
-        <div class="year-group" data-year="2023">
-            <div class="year-label">2023 <span class="year-count">7 talks</span></div>
-
-            <div class="talk-card" data-type="panel">
-                <div class="talk-meta">
-                    <div class="talk-date">Nov 15</div>
-                </div>
-                <div class="talk-type-dot dot-panel" title="Panel"></div>
-                <div class="talk-body">
-                    <p class="talk-title">Strategies for Developing a Winning Grand Challenges Proposal</p>
-                    <p class="talk-venue">
-                        <a href="https://research.unl.edu/blog/panelists-offer-tips-advice-on-grand-challenges-projects/" target="_blank">UNL Grand Challenges Panel Discussion</a>
-                    </p>
-                    <span class="talk-tag tag-panel">Panel</span>
-                </div>
-            </div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Nov 9</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">Towards a Human-First AI: My Journey with HAL 2.0</p>
-                    <p class="talk-venue">
-                        <a href="https://research.unl.edu/blog/tan-wins-faculty-slam-clinches-cojmcs-three-peat/" target="_blank">Faculty Research and Creativity Slam, UNL Nebraska Research Days</a>
-                    </p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Nov 8</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">Decoding Language Models: Unveiling Challenges in Building Intelligent Applications</p>
-                    <p class="talk-venue">
-                        <a href="https://engineering.unl.edu/downloads/files/2023-MME-UNL.pdf" target="_blank">UNL Department of Mechanical and Materials Engineering Pierson Graduate Seminar</a>
-                    </p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Sep 15</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">Generative AI and Large Language Models</p>
-                    <p class="talk-venue">
-                        <a href="https://www.bairdholm.com/events/baird-holms-2023-technology-and-data-protection-forum/" target="_blank">Baird Holm 2023 Technology and Data Protection Forum</a>
-                    </p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Aug 9</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">ChatGPT and the Limits of AI</p>
-                    <p class="talk-venue">UNL-LPS STEM Connector Event for Lincoln Public Schools Science Teachers</p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Jul 13</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">Modern AI, Its Discontents, and How I Am Using It for Social Good</p>
-                    <p class="talk-venue">Lincoln Electric System PluggedIn Event &mdash; Future Leadership Development Group</p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- ── 2021 ── -->
-        <div class="year-group" data-year="2021">
-            <div class="year-label">2021 <span class="year-count">2 talks</span></div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Nov 4</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">Racial Bias in Artificial Intelligence Models</p>
-                    <p class="talk-venue">
-                        <a href="https://honors.unl.edu/cooper-conversation-bipoc-women-healthcare" target="_blank">Cooper Community Conversation, University of Nebraska-Lincoln</a>
-                    </p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Sep 24</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">My Students, Online Misinformation, and AI</p>
-                    <p class="talk-venue">
-                        <a href="https://www.leadershiplincoln.org/" target="_blank">Youth Leadership Lincoln Seminar &mdash; Arts and Media Track</a>
-                    </p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- ── 2020 ── -->
-        <div class="year-group" data-year="2020">
-            <div class="year-label">2020 <span class="year-count">1 talk</span></div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Nov 13</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">Challenges of AI to Detect Misinformation</p>
-                    <p class="talk-venue">
-                        <a href="https://www.infotec.org/" target="_blank">INFOTEC Conference, AIM Institute</a>
-                    </p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- ── 2018 ── -->
-        <div class="year-group" data-year="2018">
-            <div class="year-label">2018 <span class="year-count">2 talks</span></div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Oct 24</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">Technology and Democratic Engagement</p>
-                    <p class="talk-venue">Broader Considerations of Technology Series Public Lecture, UNL CSE Ambassadors</p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-
-            <div class="talk-card" data-type="invited">
-                <div class="talk-meta">
-                    <div class="talk-date">Apr 4</div>
-                </div>
-                <div class="talk-type-dot dot-invited" title="Invited Talk"></div>
-                <div class="talk-body">
-                    <p class="talk-title">AI and Employment</p>
-                    <p class="talk-venue">Broader Considerations of Technology Series Public Lecture, UNL CSE Ambassadors</p>
-                    <span class="talk-tag tag-invited">Invited Talk</span>
-                </div>
-            </div>
-        </div>
-
+    <div class="vid-text">
+      <h2 id="vid-title">The Future is Behind Us: Close Encounters of the First Kind with Artificial Intelligence</h2>
+      <p class="where">Keynote at the <a href="https://nebraskadataconference2024.sched.com/" target="_blank" rel="noopener">Nebraska Data Conference</a>, Nebraska Department of Education, 17 April 2024.</p>
     </div>
+  </div>
+</section>
 
-    <footer>
-        <div>&copy; M. R. Hasan 2026</div>
-    </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // Navbar toggle
-            const toggleButton = document.querySelector('.navbar-toggle');
-            const navMenu = document.querySelector('.nav-menu');
-            toggleButton.addEventListener('click', function () {
-                navMenu.classList.toggle('active');
-            });
-
-            // Filter logic
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', function () {
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    const filter = this.dataset.filter;
-                    const cards = document.querySelectorAll('.talk-card');
-                    cards.forEach(card => {
-                        if (filter === 'all' || card.dataset.type === filter) {
-                            card.style.display = 'flex';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
-                    // Hide year groups that have no visible cards
-                    document.querySelectorAll('.year-group').forEach(group => {
-                        const visible = group.querySelectorAll('.talk-card[style="display: flex;"], .talk-card:not([style])');
-                        let anyVisible = false;
-                        group.querySelectorAll('.talk-card').forEach(c => {
-                            if (c.style.display !== 'none') anyVisible = true;
-                        });
-                        group.style.display = anyVisible ? 'block' : 'none';
-                    });
-                });
-            });
-        });
-    </script>
+<section class="tk-list" aria-labelledby="all-title">
+  <div class="wrap">
+    <h2 id="all-title">All talks</h2>
+    <div class="filters" role="group" aria-label="Filter talks by type">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="keynote" aria-pressed="false">Keynotes</button>
+      <button type="button" data-f="invited" aria-pressed="false">Invited talks</button>
+      <button type="button" data-f="workshop" aria-pressed="false">Workshops</button>
+      <button type="button" data-f="panel" aria-pressed="false">Panels</button>
+      <button type="button" data-f="author" aria-pressed="false">Author events</button>
+      <button type="button" data-f="podcast" aria-pressed="false">Podcasts</button>
+    </div>
+<section class="tk-year" aria-label="2026"><h3>2026</h3><div>
+<article class="talk t-podcast" data-type="podcast"><p class="when">Nov 14</p><div><h4>Reconceiving AI</h4><p class="v"><a href="https://newbooksnetwork.com/reconceiving-ai" target="_blank" rel="noopener">New Books Network</a></p><span class="tag">Podcast</span></div></article>
+<article class="talk feature t-author" data-type="author"><p class="when">Oct 22</p><div class="feature-inner"><img src="assets/images/Bookstore.jpg" width="1100" height="1467" loading="lazy" alt="The Visiting Author display at Francie and Finch Bookshop, with a stack of Reconceiving AI and the book on a stand"><div><h4>Reconceiving AI: The World as an Apple or a Blue Orange</h4><p class="v"><a href="https://francieandfinch.com/event/visiting-author-mohammad-rashedul-hasan-reconceiving-ai-the-world-as-an-apple-or-a-blue-orange/" target="_blank" rel="noopener">Visiting Author, Francie &amp; Finch Bookshop, Lincoln</a></p><span class="tag">Author Event</span></div></div></article>
+<article class="talk t-invited" data-type="invited"><p class="when">Mar 2</p><div><h4>What AI Gets Wrong About Human Experience and Why It Matters for Early Intervention</h4><p class="v"><a href="https://www.linkedin.com/posts/the-chri-ai-seminar-series-invites-experts-share-7431722739259887616-VxCC/" target="_blank">UNMC Child Health Research Institute AI Seminar Series</a></p><span class="tag">Invited Talk</span></div></article>
+</div></section>
+<section class="tk-year" aria-label="2025"><h3>2025</h3><div>
+<article class="talk t-invited" data-type="invited"><p class="when">Jun 25</p><div><h4>Advancing Multimodal AI Systems for Social Good</h4><p class="v"><a href="https://nlp4social.github.io/NSG/speakers.html" target="_blank">3rd Symposium on NLP for Social Good 2025</a></p><span class="tag">Invited Talk</span></div></article>
+<article class="talk t-workshop" data-type="workshop"><p class="when">May 28–29</p><div><h4>Engineering AI 3.0: From Pattern Matching to Intelligent Reasoning</h4><p class="v"><a href="https://newsroom.unl.edu/announce/coeupdates/18842/101692" target="_blank">Two-Day AI Workshop for College of Engineering Faculty, University of Nebraska-Lincoln</a> <em>Day 1: Vision, Foundation &amp; Realization  |  Day 2: Hands-On Experience</em></p><span class="tag">Workshop (Organizer &amp; Speaker)</span></div></article>
+<article class="talk t-invited" data-type="invited"><p class="when">Mar 7</p><div><h4>The AI Alignment Problem: Technical Challenges and Societal Implications</h4><p class="v"><a href="https://business.unl.edu/promo/emerging-tech/" target="_blank">UNL College of Business Emerging Technology Conference</a>  |  <a href="https://business.unl.edu/news/sold-out-emerging-tech-conference-features-industry-innovators/" target="_blank">Read coverage</a></p><span class="tag">Invited Talk</span></div></article>
+</div></section>
+<section class="tk-year" aria-label="2024"><h3>2024</h3><div>
+<article class="talk t-invited" data-type="invited"><p class="when">Oct 17</p><div><h4>The Future is Now: Transforming STEM Education by Leveraging Generative AI to Model Longitudinal Experiential Data</h4><p class="v"><a href="https://newsroom.unl.edu/announce/dber/17980/97522" target="_blank">UNL Discipline-Based Education Research Seminar</a></p><span class="tag">Invited Talk</span></div></article>
+<article class="talk t-invited" data-type="invited"><p class="when">Jun 20</p><div><h4>How Can AI Innovations Drive Effective Healthcare Applications?</h4><p class="v"><a href="https://www.unmc.edu/newsroom/wp-content/uploads/2024/05/HeartSounds052324.pdf" target="_blank">Tutorial at the Heartland Workshop on Heart Sounds and AI, University of Nebraska Medical Center</a></p><span class="tag">Invited Talk</span></div></article>
+<article class="talk t-keynote" data-type="keynote"><p class="when">Apr 17</p><div><h4>The Future is Behind Us: Close Encounters of the First Kind with Artificial Intelligence</h4><p class="v"><a href="https://nebraskadataconference2024.sched.com/" target="_blank">Keynote, Nebraska Data Conference, Nebraska Department of Education</a></p><span class="tag">Keynote</span></div></article>
+<article class="talk t-panel" data-type="panel"><p class="when">Mar 26</p><div><h4>AI in Research and Creative Endeavors</h4><p class="v"><a href="https://events.unl.edu/eas/2024/03/26/177579/" target="_blank">UNL Office of Research and Economic Development Faculty Connector Program Panel Discussion</a></p><span class="tag">Panel</span></div></article>
+<article class="talk t-invited" data-type="invited"><p class="when">Mar 22</p><div><h4>Navigating the Rapidly Evolving Terrain of AI Research</h4><p class="v">UNL Department of Electrical and Computer Engineering Advisory Board Meeting</p><span class="tag">Invited Talk</span></div></article>
+<article class="talk t-invited" data-type="invited"><p class="when">Feb 22</p><div><h4>Can Language Models Serve as Interfaces in the Design of Intelligent Systems?</h4><p class="v"><a href="https://engineering.unl.edu/downloads/files/ECE%20Graduate%20Seminar-2024-Fall.pdf" target="_blank">UNL ECE Graduate Student Seminar</a></p><span class="tag">Invited Talk</span></div></article>
+</div></section>
+<section class="tk-year" aria-label="2023"><h3>2023</h3><div>
+<article class="talk t-panel" data-type="panel"><p class="when">Nov 15</p><div><h4>Strategies for Developing a Winning Grand Challenges Proposal</h4><p class="v"><a href="https://research.unl.edu/blog/panelists-offer-tips-advice-on-grand-challenges-projects/" target="_blank">UNL Grand Challenges Panel Discussion</a></p><span class="tag">Panel</span></div></article>
+<article class="talk t-invited" data-type="invited"><p class="when">Nov 9</p><div><h4>Towards a Human-First AI: My Journey with HAL 2.0</h4><p class="v"><a href="https://research.unl.edu/blog/tan-wins-faculty-slam-clinches-cojmcs-three-peat/" target="_blank">Faculty Research and Creativity Slam, UNL Nebraska Research Days</a></p><span class="tag">Invited Talk</span></div></article>
+<article class="talk t-invited" data-type="invited"><p class="when">Nov 8</p><div><h4>Decoding Language Models: Unveiling Challenges in Building Intelligent Applications</h4><p class="v"><a href="https://engineering.unl.edu/downloads/files/2023-MME-UNL.pdf" target="_blank">UNL Department of Mechanical and Materials Engineering Pierson Graduate Seminar</a></p><span class="tag">Invited Talk</span></div></article>
+<article class="talk t-invited" data-type="invited"><p class="when">Sep 15</p><div><h4>Generative AI and Large Language Models</h4><p class="v"><a href="https://www.bairdholm.com/events/baird-holms-2023-technology-and-data-protection-forum/" target="_blank">Baird Holm 2023 Technology and Data Protection Forum</a></p><span class="tag">Invited Talk</span></div></article>
+<article class="talk t-invited" data-type="invited"><p class="when">Aug 9</p><div><h4>ChatGPT and the Limits of AI</h4><p class="v">UNL-LPS STEM Connector Event for Lincoln Public Schools Science Teachers</p><span class="tag">Invited Talk</span></div></article>
+<article class="talk t-invited" data-type="invited"><p class="when">Jul 13</p><div><h4>Modern AI, Its Discontents, and How I Am Using It for Social Good</h4><p class="v">Lincoln Electric System PluggedIn Event, Future Leadership Development Group</p><span class="tag">Invited Talk</span></div></article>
+</div></section>
+<section class="tk-year" aria-label="2021"><h3>2021</h3><div>
+<article class="talk t-invited" data-type="invited"><p class="when">Nov 4</p><div><h4>Racial Bias in Artificial Intelligence Models</h4><p class="v"><a href="https://honors.unl.edu/cooper-conversation-bipoc-women-healthcare" target="_blank">Cooper Community Conversation, University of Nebraska-Lincoln</a></p><span class="tag">Invited Talk</span></div></article>
+<article class="talk t-invited" data-type="invited"><p class="when">Sep 24</p><div><h4>My Students, Online Misinformation, and AI</h4><p class="v"><a href="https://www.leadershiplincoln.org/" target="_blank">Youth Leadership Lincoln Seminar, Arts and Media Track</a></p><span class="tag">Invited Talk</span></div></article>
+</div></section>
+<section class="tk-year" aria-label="2020"><h3>2020</h3><div>
+<article class="talk t-invited" data-type="invited"><p class="when">Nov 13</p><div><h4>Challenges of AI to Detect Misinformation</h4><p class="v"><a href="https://www.infotec.org/" target="_blank">INFOTEC Conference, AIM Institute</a></p><span class="tag">Invited Talk</span></div></article>
+</div></section>
+<section class="tk-year" aria-label="2018"><h3>2018</h3><div>
+<article class="talk t-invited" data-type="invited"><p class="when">Oct 24</p><div><h4>Technology and Democratic Engagement</h4><p class="v">Broader Considerations of Technology Series Public Lecture, UNL CSE Ambassadors</p><span class="tag">Invited Talk</span></div></article>
+<article class="talk t-invited" data-type="invited"><p class="when">Apr 4</p><div><h4>AI and Employment</h4><p class="v">Broader Considerations of Technology Series Public Lecture, UNL CSE Ambassadors</p><span class="tag">Invited Talk</span></div></article>
+</div></section>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>M. R. Hasan</h2>
+        <address>
+          Department of Electrical and Computer Engineering<br>
+          University of Nebraska–Lincoln<br>
+          Scott Engineering Center C290EE<br>
+          844 N 16th Street, Lincoln, NE 68588
+        </address>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hasan@unl.edu">hasan@unl.edu</a></li>
+          <li><a href="mailto:hasan@unl.edu?subject=Speaking%20or%20media%20inquiry">Speaking and media</a></li>
+          <li><a href="https://github.com/mrhasan-ai" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">&copy; 2026 M. R. Hasan</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
+  if(!b||!n)return;
+  b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('vid');
+  if(v){v.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+v.getAttribute('data-id')+'?autoplay=1&rel=0';
+    f.title='Keynote by M. R. Hasan at the Nebraska Data Conference';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.setAttribute('allowfullscreen','');
+    v.innerHTML='';v.appendChild(f);v.style.cursor='default';
+  },{once:true});}
+  var btns=document.querySelectorAll('.filters button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');
+    var f=b.getAttribute('data-f');
+    document.querySelectorAll('.talk').forEach(function(t){t.style.display=(f==='all'||t.getAttribute('data-type')===f)?'':'none';});
+    document.querySelectorAll('.tk-year').forEach(function(y){
+      var any=false;y.querySelectorAll('.talk').forEach(function(t){if(t.style.display!=='none')any=true;});
+      y.style.display=any?'':'none';
+    });
+  });});
+})();
+</script>
 </body>
 </html>
