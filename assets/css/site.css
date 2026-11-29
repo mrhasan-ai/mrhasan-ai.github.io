@@ -259,11 +259,15 @@ footer address{font-style:normal;line-height:1.6}
 .ab-body h2{font-size:clamp(1.5rem,2.6vw,2rem);margin:2.6rem 0 .8rem;clear:both}
 .ab-body h2:first-of-type{margin-top:0}
 .ab-body p{line-height:1.7;max-width:38rem}
+
 .ab-body figure{float:right;width:190px;margin:.3rem 0 1rem 2rem}
 .ab-body figure img{width:100%;box-shadow:0 6px 18px rgba(22,32,44,.22)}
 .ab-body figcaption{font-size:.92rem;color:var(--muted);margin-top:.5rem;line-height:1.4}
+.ab-body figure.ab-library{float:none;clear:both;width:min(100%,520px);margin:1.3rem 0 1.6rem}
+.ab-body figure.ab-library img{height:auto}
 .ab-body::after{content:"";display:block;clear:both}
-@media (max-width:640px){.ab-body figure{float:none;margin:1.2rem 0;width:170px}}
+@media (max-width:640px){.ab-body figure{float:none;margin:1.2rem 0;width:170px}.ab-body figure.ab-library{width:100%}}
+
 
 /* publications page */
 .pb{padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(3rem,7vw,5rem)}
