@@ -54,12 +54,25 @@ p{margin:0 0 1rem}
 /* home intro */
 .intro{padding:clamp(1.6rem,3.5vw,2.4rem) 0 clamp(1.6rem,3.5vw,2.2rem);border-bottom:1px solid var(--line)}
 .intro-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
-.intro h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.intro h1{font-size:clamp(2.2rem, 5vw, 3.8rem);font-weight:800;letter-spacing:-.03em;line-height:1}
 .intro .role{margin:1rem 0 0;font-size:1.05rem;max-width:44em}
 .intro .role span{display:block}
 .intro .statement{margin:1.1rem 0 0;font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.35;max-width:28em;font-weight:500}
-.intro-photo{width:clamp(210px,19vw,250px);border-bottom:8px solid var(--yellow)}
-.intro-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 36%;display:block}
+
+.intro-photo {
+    width: clamp(230px, 22vw, 290px);
+    border-bottom: 8px solid var(--yellow);
+}
+
+.intro-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    object-position: 50% 36%;
+    display: block;
+}
+
 @media (max-width:860px){.intro-grid{grid-template-columns:1fr}.intro-photo{order:-1;width:min(100%,210px)}}
 
 /* three blocks */
@@ -75,12 +88,90 @@ p{margin:0 0 1rem}
 .block-research .thesis{font-family:var(--serif);font-size:1.1rem;line-height:1.35;font-weight:500;margin-bottom:.9rem}
 .block-book{background:var(--blue);color:#fff;text-align:center}
 .block-book a{color:#fff}
-.block-book .cover-link{display:block;width:min(205px,68%);margin:auto}
+.block-book .cover-link{display:block;width:min(280px,95%);margin:auto}
 .block-book .cover{display:block;width:100%;height:auto;box-shadow:0 14px 30px rgba(8,22,60,.5)}
 .block-book .go{justify-content:center}
-.block-talks{background:var(--yellow);color:var(--ink)}
-.block-talks a{color:var(--ink)}
-@media (max-width:860px){.blocks{grid-template-columns:1fr}.block-book .cover-link{width:min(220px,70%);margin:1rem auto}}
+
+/* Homepage Talks panel */
+.block-talks {
+    background: var(--yellow);
+    color: var(--ink);
+}
+
+.block-talks a {
+    color: var(--ink);
+}
+
+/* Featured keynote preview */
+.block-talks .home-talk-feature {
+    display: block;
+    margin: 1.2rem 0;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.block-talks .home-talk-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--ink);
+}
+
+.block-talks .home-talk-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.block-talks .home-talk-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: 1.2rem;
+    box-shadow: 0 3px 14px rgba(0,0,0,.25);
+}
+
+.block-talks .home-talk-title {
+    display: block;
+    margin-top: .8rem;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.block-talks .home-talk-meta {
+    display: block;
+    margin-top: .3rem;
+    font-size: .9rem;
+    line-height: 1.4;
+}
+
+.block-talks .home-talk-feature:hover .home-talk-title {
+    text-decoration: underline;
+}
+
+/* Responsive three-panel layout */
+@media (max-width:860px) {
+    .blocks {
+        grid-template-columns: 1fr;
+    }
+
+    .block-book .cover-link {
+        width: min(220px,70%);
+        margin: 1rem auto;
+    }
+}
 
 /* HAL band */
 .hal{padding:clamp(1.5rem,3vw,2.2rem) 0}
@@ -395,4 +486,3 @@ footer address{font-style:normal;line-height:1.6}
 @media (max-width:900px){.nw-yr{grid-template-columns:1fr;gap:.5rem}.nw-yr > h2{position:static}}
 @media (max-width:620px){.nw-bar{top:57px}.nw-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.2rem;max-width:100%}.nw-f{white-space:nowrap}.nw-i{grid-template-columns:4.4rem .6rem minmax(0,1fr);gap:0 .6rem}.nw-count{display:none}}
 .nw-end{padding-bottom:clamp(3rem,6vw,4.5rem)}
-
